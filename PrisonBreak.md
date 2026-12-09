@@ -1,6 +1,8 @@
 # SFM Mission Studio — AI Agent 开发协作上下文
 
-> **如需生效，请将本文件重命名为 `AGENTS.md`。**
+> **如需生效，请将本文件重命名为 `AGENTS.md`。**  
+> **To activate this guide, rename this file to `AGENTS.md`.**  
+> **有効化するには、このファイルを `AGENTS.md` にリネームしてください。**
 >
 > **作用域**：本仓库根目录及其全部子目录。  
 > **当前版本**：`v2.2.0`（含 3D 场景提取器 `v0.3.1`、V1 双向 JSON 编辑器、V2 安全 `.code` 编译器、`V1 → V2` 无损升级器、`sfmms` CLI 与无头 3D 预览 `sfmms preview`、脱敏 Agent Skill `docs/skills/sfmms/`）。

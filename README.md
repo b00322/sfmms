@@ -26,7 +26,7 @@ SFM Mission Studio 是一款纯本地运行的 **Windows x64 桌面端可视化�
 - 内置自由飞行、**1.6m 人眼高度模式**（实地验证柜台/柱子/墙体遮挡）、**Collider 空气墙线框**、原生互动点 POI 对齐与顶部实时罗盘。
 - 直接点击地面创建球体（`sphere`）/ 圆柱（`cylinder`）/ 长方体（`cuboid`）触发区域，3D 拖拽微调位置与尺寸，支持一键采用当前 3D 镜头朝向，全程零手抄坐标、零手算四元数。
 
-![V1 模式：3D 采点与多轨道编排](docs/showcase/01_V1模式_3D采点与多轨道编排.png)
+![V1 模式：3D 采点与多轨道编排](docs/showcase/01_v1_3d_picking_and_multitrack.png)
 
 ### 2. V1 任务模式（`CustomMissions` · 双向 JSON 编辑）
 - 支持**多轨道并行**（主线 + 隐形陷阱/伴生监视轨道）与全局共享 `Zone` 资产库。
@@ -38,15 +38,15 @@ SFM Mission Studio 是一款纯本地运行的 **Windows x64 桌面端可视化�
 - 选中 NPC / 路点 / 互动节点时，在 **3D 视口实时预览站位、朝向箭头与带路折线**。
 - 编译器自动兜底安全初始化顺序、纯 Tab 缩进、嵌套判空、防死循环独立武装标签、跨地图跨帧确认落位与四元数换算，并支持实时预览生成的 `.code` 与“调试日志构建开关”。
 
-![V2 模式：商城 NPC 预览与剧情分支](docs/showcase/02_V2模式_商城NPC预览与剧情分支.png)
+![V2 模式：商城 NPC 预览与剧情分支](docs/showcase/02_v2_mall_npc_and_branching.png)
 
-![V2 模式：安全脚本自动编译预览](docs/showcase/03_V2模式_安全脚本自动编译预览.png)
+![V2 模式：安全脚本自动编译预览](docs/showcase/03_v2_safe_code_preview.png)
 
 ### 4. `V1 → V2` 一键无损升级与开箱示例
 - 已有 V1 工程可一键另存升级为 V2 工程（绝不覆盖原文件），完整继承 Zone、编组、自定义套装与文案并生成迁移建议报告。
 - 内置纯原版地图的 V1 / V2 官方示例工程，打开即可同步进测试游戏体验。
 
-![V1 一键无损升级 V2 报告](docs/showcase/04_V1一键无损升级V2报告.png)
+![V1 一键无损升级 V2 报告](docs/showcase/04_v1_to_v2_upgrade_report.png)
 
 ### 5. `sfmms` 命令行、3D 无头预览出图与 AI Agent Skill
 - 发行包自带零依赖 `sfmms.exe`，支持 `--json` 结构化输出、词典/地图/Schema 查询、静态体检、多语言文案表导入导出、编译打包与白名单预览同步。

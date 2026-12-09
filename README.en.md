@@ -26,7 +26,7 @@ SFM Mission Studio is a local, offline **Windows x64 desktop visual mission auth
 - Features free-fly navigation, **1.6m human eye-level mode** (for real line-of-sight and cover verification), **collider wireframe overlay**, native POI markers, and a live compass HUD.
 - Click directly on floors/geometry to place `sphere`, `cylinder`, or `cuboid` trigger zones, adjust position/size via 3D gizmos, and capture facing angles from the camera—no manual coordinate copying or quaternion math.
 
-![V1 Mode: 3D Picking and Multi-Track Orchestration](docs/showcase/01_V1模式_3D采点与多轨道编排.png)
+![V1 Mode: 3D Picking and Multi-Track Orchestration](docs/showcase/01_v1_3d_picking_and_multitrack.png)
 
 ### 2. V1 Mission Mode (`CustomMissions` · Bidirectional JSON)
 - First-class **multi-track parallelism** (main progression + parallel stealth/trap tracks) sharing a global `Zone` catalog.
@@ -38,15 +38,15 @@ SFM Mission Studio is a local, offline **Windows x64 desktop visual mission auth
 - Selecting NPC, waypoint, or interactable nodes previews **standing positions, facing arrows, and patrol/guide polylines live in 3D**.
 - Automatically compiles safe `meta.json` + `.code` (safe initialization order, pure Tab indentation, nested null checks, isolated armed flags, cross-frame warp settling, quaternion conversion) with live preview and an optional debug-log build flag.
 
-![V2 Mode: Mall NPC Preview and Branching Flow](docs/showcase/02_V2模式_商城NPC预览与剧情分支.png)
+![V2 Mode: Mall NPC Preview and Branching Flow](docs/showcase/02_v2_mall_npc_and_branching.png)
 
-![V2 Mode: Auto-Compiled Safe .code Preview](docs/showcase/03_V2模式_安全脚本自动编译预览.png)
+![V2 Mode: Auto-Compiled Safe .code Preview](docs/showcase/03_v2_safe_code_preview.png)
 
 ### 4. One-Click Lossless `V1 → V2` Upgrade & Built-in Samples
 - Upgrade existing V1 projects into new V2 projects without modifying the original file, preserving zones, groups, custom outfit presets, and texts with a migration report.
 - Ships with vanilla-map V1 and V2 starter projects ready to inspect and test in-game.
 
-![V1 to V2 Migration Report](docs/showcase/04_V1一键无损升级V2报告.png)
+![V1 to V2 Migration Report](docs/showcase/04_v1_to_v2_upgrade_report.png)
 
 ### 5. `sfmms` CLI, Headless 3D Snapshots & AI Agent Skill
 - Portable release bundles a zero-dependency `sfmms.exe` with `--json` structured output, dictionary/schema/map inspection, strict validation, i18n text export/apply, packaging, and preview-confirmed sync.

@@ -1,0 +1,20 @@
+{
+  "name": "sfm-mission-studio",
+  "version": "2.2.0",
+  "private": true,
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "start": "npm start -w @sfm/desktop",
+    "build": "npm run build -w @sfm/desktop",
+    "typecheck": "npm run typecheck -w @sfm/desktop",
+    "test": "npm test -w @sfm/desktop",
+    "sfmms": "node apps/desktop/dist-cli/sfmms.cjs",
+    "build:extractor": "node scripts/dotnet.mjs build",
+    "test:extractor": "node scripts/dotnet.mjs test",
+    "build:cli-launcher": "node scripts/build-cli-launcher.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

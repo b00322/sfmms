@@ -1,0 +1,1899 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "RCosplay.csv (21 series) + RCosplayParts.csv (192 rows, deduplicated by NameKey) + data.unity3d TextAsset dictionary (sc/ja)",
+  "series": [
+    {
+      "id": "bunny",
+      "labelZh": "兔女郎套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "cow",
+      "labelZh": "奶牛比基尼套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "sister",
+      "labelZh": "修女 / 教团套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "glossy",
+      "labelZh": "漆皮亮面套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "jump_suit",
+      "labelZh": "连体工装套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "latex_pony",
+      "labelZh": "乳胶小马套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "jailer",
+      "labelZh": "狱警套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "kemono",
+      "labelZh": "兽耳绒尾套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "ninja",
+      "labelZh": "忍者套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "school_gal",
+      "labelZh": "辣妹校服套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "school_hoodie",
+      "labelZh": "连帽卫衣校服套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "succubus",
+      "labelZh": "魅魔套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "suit_chic",
+      "labelZh": "职场 OL 套裙",
+      "isOutfitSet": true
+    },
+    {
+      "id": "suit_luxe",
+      "labelZh": "高级西装套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "sweater",
+      "labelZh": "露背毛衣套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "maid",
+      "labelZh": "战术女仆套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "wild_beast",
+      "labelZh": "野性兽皮套装",
+      "isOutfitSet": true
+    },
+    {
+      "id": "general_head",
+      "labelZh": "通用头部饰品",
+      "isOutfitSet": false
+    },
+    {
+      "id": "general_upper",
+      "labelZh": "通用上身 / 内衣",
+      "isOutfitSet": false
+    },
+    {
+      "id": "general_leg",
+      "labelZh": "通用丝袜 / 鞋靴",
+      "isOutfitSet": false
+    },
+    {
+      "id": "general_genital",
+      "labelZh": "通用下身 / 特殊道具",
+      "isOutfitSet": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "m_cosplay_bunny_ear",
+      "labelZh": "兔头",
+      "labelJa": "バニーヘッド",
+      "assetName": "RCosplayPartsEar",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_bunny_harness_top",
+      "labelZh": "上半身束缚",
+      "labelJa": "トップハーネス",
+      "assetName": "RCosplayPartsHarnessTop",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_bunny_harness_under",
+      "labelZh": "下半身束缚",
+      "labelJa": "アンダーハーネス",
+      "assetName": "RCosplayPartsHarnessUnder",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_bunny_jacket",
+      "labelZh": "夹克",
+      "labelJa": "ジャケット",
+      "assetName": "RCosplayPartsJacket",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_bunny_nippless",
+      "labelZh": "乳贴",
+      "labelJa": "ニップレス",
+      "assetName": "RCosplayPartsNippless",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_bunny_shoes",
+      "labelZh": "鞋子",
+      "labelJa": "靴",
+      "assetName": "RCosplayPartsShoes",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_bunny_sockes",
+      "labelZh": "袜子",
+      "labelJa": "靴下",
+      "assetName": "RCosplayPartsSockes",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_bunny_tops",
+      "labelZh": "上装",
+      "labelJa": "トップス",
+      "assetName": "RCosplayPartsTops",
+      "seriesId": "bunny",
+      "seriesLabelZh": "兔女郎套装"
+    },
+    {
+      "id": "m_cosplay_cow_boots",
+      "labelZh": "牛靴",
+      "labelJa": "牛ブーツ",
+      "assetName": "RCosplayPartsBoots",
+      "seriesId": "cow",
+      "seriesLabelZh": "奶牛比基尼套装"
+    },
+    {
+      "id": "m_cosplay_cow_bra",
+      "labelZh": "牛胸罩",
+      "labelJa": "牛ブラ",
+      "assetName": "RCosplayPartsBra",
+      "seriesId": "cow",
+      "seriesLabelZh": "奶牛比基尼套装"
+    },
+    {
+      "id": "m_cosplay_cow_choker",
+      "labelZh": "铃项圈",
+      "labelJa": "ベル首輪",
+      "assetName": "RCosplayPartsChoker",
+      "seriesId": "cow",
+      "seriesLabelZh": "奶牛比基尼套装"
+    },
+    {
+      "id": "m_cosplay_cow_glove",
+      "labelZh": "牛手套",
+      "labelJa": "牛グローブ",
+      "assetName": "RCosplayPartsGlove",
+      "seriesId": "cow",
+      "seriesLabelZh": "奶牛比基尼套装"
+    },
+    {
+      "id": "m_cosplay_cow_hair_band",
+      "labelZh": "牛发带",
+      "labelJa": "牛ヘアバンド",
+      "assetName": "RCosplayPartsHairBand",
+      "seriesId": "cow",
+      "seriesLabelZh": "奶牛比基尼套装"
+    },
+    {
+      "id": "m_cosplay_cow_pants",
+      "labelZh": "牛内裤",
+      "labelJa": "牛パンツ",
+      "assetName": "RCosplayPartsPants",
+      "seriesId": "cow",
+      "seriesLabelZh": "奶牛比基尼套装"
+    },
+    {
+      "id": "m_cosplay_cow_tail",
+      "labelZh": "牛尾塞",
+      "labelJa": "牛尻尾プラグ",
+      "assetName": "RCosplayPartsTailPlag",
+      "seriesId": "cow",
+      "seriesLabelZh": "奶牛比基尼套装"
+    },
+    {
+      "id": "m_cosplay_general_genital_anal_plug",
+      "labelZh": "肛塞",
+      "labelJa": "アナルプラグ",
+      "assetName": "RCosplayPartsOriginalAnalPlug",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_bansoukou",
+      "labelZh": "创可贴（阴部）",
+      "labelJa": "絆創膏（陰部）",
+      "assetName": "RCosplayPartsBansoukouUnder",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_beads",
+      "labelZh": "肛珠",
+      "labelJa": "アナルビーズ",
+      "assetName": "RCosplayPartsOriginalAnalBeads",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_gentle_hand",
+      "labelZh": "绅士之手（阴部）",
+      "labelJa": "紳士ハンド（陰部）",
+      "assetName": "RCosplayPartsGentleHandUnder",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_maebari",
+      "labelZh": "前贴",
+      "labelJa": "前貼り",
+      "assetName": "RCosplayPartsOriginalMaebari",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_ninjin",
+      "labelZh": "胡萝卜",
+      "labelJa": "にんじん",
+      "assetName": "RCosplayPartsNInjin",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_ofuda",
+      "labelZh": "符纸（阴部）",
+      "labelJa": "おふだ（陰部）",
+      "assetName": "RCosplayPartsOfudaUnder",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_plug_light",
+      "labelZh": "发光肛塞",
+      "labelJa": "アナルプラグライト",
+      "assetName": "RCosplayPartsOriginalAnalPlugLight",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_rubbit_tail",
+      "labelZh": "兔尾塞",
+      "labelJa": "うさぎ尻尾プラグ",
+      "assetName": "RCosplayPartsRubbitTail",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_genital_tail_plug",
+      "labelZh": "尾塞",
+      "labelJa": "尻尾プラグ",
+      "assetName": "RCosplayPartsOriginaTailPlug",
+      "seriesId": "general_genital",
+      "seriesLabelZh": "通用下身 / 特殊道具"
+    },
+    {
+      "id": "m_cosplay_general_head_eye_censor",
+      "labelZh": "黑条遮挡",
+      "labelJa": "黒目線",
+      "assetName": "RCosplayPartsEyeCensor",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_glasses",
+      "labelZh": "眼镜",
+      "labelJa": "メガネ",
+      "assetName": "RCosplayPartsOriginalGlassesRed",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_houtai",
+      "labelZh": "绷带眼罩",
+      "labelJa": "目隠し（包帯）",
+      "assetName": "RCosplayPartsMekakushiHoutai",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_kuchikase",
+      "labelZh": "口枷",
+      "labelJa": "口枷",
+      "assetName": "RCosplayPartsOriginalKuchikase",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_mask",
+      "labelZh": "面罩",
+      "labelJa": "マスク",
+      "assetName": "RCosplayPartsOriginalMaskWhite",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_mekakushi",
+      "labelZh": "眼罩",
+      "labelJa": "目隠し",
+      "assetName": "RCosplayPartsOriginalMekakusi",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_osyaburi",
+      "labelZh": "奶嘴",
+      "labelJa": "おしゃぶり",
+      "assetName": "RCosplayPartsOsyaburi",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_police_hat",
+      "labelZh": "警帽",
+      "labelJa": "警察帽",
+      "assetName": "RCosplayPartsPoliceHat",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_head_sun_glasses",
+      "labelZh": "墨镜",
+      "labelJa": "サングラス",
+      "assetName": "RCosplayPartsOriginalGlassesSun",
+      "seriesId": "general_head",
+      "seriesLabelZh": "通用头部饰品"
+    },
+    {
+      "id": "m_cosplay_general_leg_boots",
+      "labelZh": "靴子",
+      "labelJa": "ブーツ",
+      "assetName": "RCosplayPartsOriginalBoots",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_garter",
+      "labelZh": "吊袜带",
+      "labelJa": "ガーターベルト",
+      "assetName": "RCosplayPartsOriginalGarterBelt",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_heel",
+      "labelZh": "高跟鞋",
+      "labelJa": "ヒール",
+      "assetName": "RCosplayPartsOriginalShoes",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_high_heel_boots",
+      "labelZh": "高跟靴",
+      "labelJa": "ハイヒールブーツ",
+      "assetName": "RCosplayPartsHighHeelBoots",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_long_boots",
+      "labelZh": "长筒靴",
+      "labelJa": "ロングブーツ",
+      "assetName": "RCosplayPartsLongBoots",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking",
+      "labelZh": "丝袜",
+      "labelJa": "ストッキング",
+      "assetName": "RCosplayPartsOriginalStocking",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_net",
+      "labelZh": "网眼丝袜",
+      "labelJa": "ストッキング　あみあみ",
+      "assetName": "RCosplayPartsOriginalStockingNet",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_net_dark",
+      "labelZh": "网眼丝袜（暗）",
+      "labelJa": "ストッキング　あみあみ（暗）",
+      "assetName": "RCosplayPartsOriginalStockingNetDark",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_net_dark_thin",
+      "labelZh": "细网眼丝袜（暗）",
+      "labelJa": "ストッキング　あみあみ細（暗）",
+      "assetName": "RCosplayPartsOriginalStockingNetThinDark",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_net_thin",
+      "labelZh": "细网眼丝袜",
+      "labelJa": "ストッキング　あみあみ細",
+      "assetName": "RCosplayPartsOriginalStockingNetThin",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_nieso",
+      "labelZh": "过膝袜",
+      "labelJa": "ニーソ",
+      "assetName": "RCosplayPartsOriginalStockingNieso",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_pin_heel",
+      "labelZh": "细高跟鞋",
+      "labelJa": "ピンヒール",
+      "assetName": "RCosplayPartsPinHeel",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_race",
+      "labelZh": "蕾丝丝袜",
+      "labelJa": "ストッキング　レース",
+      "assetName": "RCosplayPartsOriginalStockingRace",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_race_dark",
+      "labelZh": "蕾丝丝袜（暗）",
+      "labelJa": "ストッキング　レース（暗）",
+      "assetName": "RCosplayPartsOriginalStockingRaceDark",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_rain_boots",
+      "labelZh": "雨靴",
+      "labelJa": "長靴",
+      "assetName": "RCosplayPartsRainBoots",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_sneaker",
+      "labelZh": "运动鞋",
+      "labelJa": "スニーカー",
+      "assetName": "RCosplayPartsSneaker",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_leg_stocking_stripe",
+      "labelZh": "条纹丝袜",
+      "labelJa": "ストッキング　しましま",
+      "assetName": "RCosplayPartsOriginalStockingStripe",
+      "seriesId": "general_leg",
+      "seriesLabelZh": "通用丝袜 / 鞋靴"
+    },
+    {
+      "id": "m_cosplay_general_upper_bansoukou",
+      "labelZh": "创可贴（乳头）",
+      "labelJa": "絆創膏（乳首）",
+      "assetName": "RCosplayPartsOriginalBansoukouTit",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_body_net",
+      "labelZh": "网眼上衣",
+      "labelJa": "あみあみシャツ",
+      "assetName": "RCosplayPartsOriginalBodyNet",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_bra",
+      "labelZh": "胸罩",
+      "labelJa": "ブラジャー",
+      "assetName": "RCosplayPartsOriginalBra",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_chack_bikini_bra",
+      "labelZh": "开洞比基尼胸罩",
+      "labelJa": "穴開きビキニブラ",
+      "assetName": "RCosplayPartsOriginalChackBikiniBra",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_chack_bikini_pants",
+      "labelZh": "开洞比基尼裤",
+      "labelJa": "穴開きビキニパンツ",
+      "assetName": "RCosplayPartsOriginalChackBikiniPants",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_condom",
+      "labelZh": "安全套",
+      "labelJa": "コンドーム",
+      "assetName": "RCosplayPartsOriginalCondom",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_cross_piasu",
+      "labelZh": "十字架乳首环",
+      "labelJa": "十字架乳首ピアス",
+      "assetName": "RCosplayPartsOriginalCrossNipPiasu",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_far",
+      "labelZh": "毛皮",
+      "labelJa": "ファー",
+      "assetName": "RCosplayPartsOriginaLongFar",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_full_glove",
+      "labelZh": "长手套",
+      "labelJa": "フルグローブ",
+      "assetName": "RCosplayPartsOriginalFullGlove",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_gentle_hand",
+      "labelZh": "绅士之手（胸）",
+      "labelJa": "紳士ハンド（胸）",
+      "assetName": "RCosplayPartsOriginalGentleHandBreast",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_glove",
+      "labelZh": "手套",
+      "labelJa": "グローブ",
+      "assetName": "RCosplayPartsOriginalGlobe",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_glove_net",
+      "labelZh": "网眼手套",
+      "labelJa": "グローブ（あみあみ）",
+      "assetName": "RCosplayPartsOriginalNetGlove",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_harness",
+      "labelZh": "束缚",
+      "labelJa": "ハーネス",
+      "assetName": "RCosplayPartsOriginalHarness",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_kanban",
+      "labelZh": "变态牌子",
+      "labelJa": "変態看板",
+      "assetName": "RCosplayPartsOriginalKanban",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_kikkou",
+      "labelZh": "龟甲缚",
+      "labelJa": "亀甲縛り",
+      "assetName": "RCosplayPartsOriginalKikkou",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_kubiwa",
+      "labelZh": "项圈",
+      "labelJa": "首輪",
+      "assetName": "RCosplayPartsOriginalKubiwa",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_kubiwa_seisyori",
+      "labelZh": "项圈（性处理用）",
+      "labelJa": "首輪（性処理用）",
+      "assetName": "RCosplayPartsKubiwaSeisyori",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_long_leather_glove",
+      "labelZh": "长皮手套",
+      "labelJa": "ロングレザーグローブ",
+      "assetName": "RCosplayPartsOriginaLongLeatherGloves",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_micro_bikini_bra",
+      "labelZh": "超小比基尼胸罩",
+      "labelJa": "マイクロビキニブラ",
+      "assetName": "RCosplayPartsOriginaMicroBikiniBra",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_micro_bikini_pants",
+      "labelZh": "超小比基尼裤",
+      "labelJa": "マイクロビキニパンツ",
+      "assetName": "RCosplayPartsOriginaMicroBikiniPants",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_mufflar",
+      "labelZh": "围巾",
+      "labelJa": "マフラー",
+      "assetName": "RCosplayPartsOriginalMufflar",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_necktie",
+      "labelZh": "领带",
+      "labelJa": "ネクタイ",
+      "assetName": "RCosplayPartsOriginalNeckTIe",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_nip_piasu",
+      "labelZh": "乳首环",
+      "labelJa": "乳首ピアス",
+      "assetName": "RCosplayPartsOriginalNipPiasu",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_nippless",
+      "labelZh": "乳贴",
+      "labelJa": "ニップレス",
+      "assetName": "RCosplayPartsOriginalNippless",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_ofuda",
+      "labelZh": "符纸（乳首）",
+      "labelJa": "おふだ（乳首）",
+      "assetName": "RCosplayPartsOriginalOfutaNip",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_race_pants",
+      "labelZh": "蕾丝内裤",
+      "labelJa": "レースパンツ",
+      "assetName": "RCosplayPartsOriginalPants",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_rain_coat",
+      "labelZh": "雨衣",
+      "labelJa": "レインコート",
+      "assetName": "RCosplayPartsOriginalRainCoat",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_randoseru",
+      "labelZh": "小学生书包",
+      "labelJa": "ランドセル",
+      "assetName": "RCosplayPartsOriginalRandoseru",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_rubber_suit",
+      "labelZh": "橡胶紧身衣",
+      "labelJa": "ラバースーツ",
+      "assetName": "RCosplayPartsOriginaRubberSuit",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_sling_shot",
+      "labelZh": "吊带比基尼",
+      "labelJa": "スリングショット",
+      "assetName": "RCosplayPartsOriginaSlingShot",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_sukumizu",
+      "labelZh": "学生泳衣",
+      "labelJa": "スク水",
+      "assetName": "RCosplayPartsOriginalSukumizu",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_swimsuit",
+      "labelZh": "竞技泳衣",
+      "labelJa": "競泳水着",
+      "assetName": "RCosplayPartsOriginalSwimSuit",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_general_upper_ultimate_pants",
+      "labelZh": "内裤",
+      "labelJa": "パンツ",
+      "assetName": "RCosplayPartsOriginallUltimatePants",
+      "seriesId": "general_upper",
+      "seriesLabelZh": "通用上身 / 内衣"
+    },
+    {
+      "id": "m_cosplay_glossy_boots",
+      "labelZh": "长筒靴",
+      "labelJa": "ロングブーツ",
+      "assetName": "RCosplayPartsBoots",
+      "seriesId": "glossy",
+      "seriesLabelZh": "漆皮亮面套装"
+    },
+    {
+      "id": "m_cosplay_glossy_jacket",
+      "labelZh": "羽绒夹克",
+      "labelJa": "ダウンジャケット",
+      "assetName": "RCosplayPartsDown",
+      "seriesId": "glossy",
+      "seriesLabelZh": "漆皮亮面套装"
+    },
+    {
+      "id": "m_cosplay_glossy_knit",
+      "labelZh": "针织衫",
+      "labelJa": "ニット",
+      "assetName": "RCosplayPartsKnit",
+      "seriesId": "glossy",
+      "seriesLabelZh": "漆皮亮面套装"
+    },
+    {
+      "id": "m_cosplay_jailer_bag",
+      "labelZh": "腿包",
+      "labelJa": "レッグバッグ",
+      "assetName": "RCosplayPartsLegBag",
+      "seriesId": "jailer",
+      "seriesLabelZh": "狱警套装"
+    },
+    {
+      "id": "m_cosplay_jailer_boots",
+      "labelZh": "靴子",
+      "labelJa": "ブーツ",
+      "assetName": "RCosplayPartsBoots",
+      "seriesId": "jailer",
+      "seriesLabelZh": "狱警套装"
+    },
+    {
+      "id": "m_cosplay_jailer_cap",
+      "labelZh": "鸭舌帽",
+      "labelJa": "キャップ",
+      "assetName": "RCosplayPartsCap",
+      "seriesId": "jailer",
+      "seriesLabelZh": "狱警套装"
+    },
+    {
+      "id": "m_cosplay_jailer_jacket",
+      "labelZh": "夹克",
+      "labelJa": "ジャケット",
+      "assetName": "RCosplayPartsJaket",
+      "seriesId": "jailer",
+      "seriesLabelZh": "狱警套装"
+    },
+    {
+      "id": "m_cosplay_jailer_pants",
+      "labelZh": "短裤",
+      "labelJa": "ショートパンツ",
+      "assetName": "RCosplayPartsCapPants",
+      "seriesId": "jailer",
+      "seriesLabelZh": "狱警套装"
+    },
+    {
+      "id": "m_cosplay_jailer_reotard",
+      "labelZh": "连体衣",
+      "labelJa": "レオタード",
+      "assetName": "RCosplayPartsCapLeotard",
+      "seriesId": "jailer",
+      "seriesLabelZh": "狱警套装"
+    },
+    {
+      "id": "m_cosplay_jump_suit_boots",
+      "labelZh": "靴子",
+      "labelJa": "ブーツ",
+      "assetName": "RCosplayPartsBoots",
+      "seriesId": "jump_suit",
+      "seriesLabelZh": "连体工装套装"
+    },
+    {
+      "id": "m_cosplay_jump_suit_suit",
+      "labelZh": "西装",
+      "labelJa": "スーツ",
+      "assetName": "RCosplayPartsSuit",
+      "seriesId": "jump_suit",
+      "seriesLabelZh": "连体工装套装"
+    },
+    {
+      "id": "m_cosplay_kemono_ear_cat",
+      "labelZh": "猫耳",
+      "labelJa": "猫耳",
+      "assetName": "RCosplayPartsEarCat",
+      "seriesId": "kemono",
+      "seriesLabelZh": "兽耳绒尾套装"
+    },
+    {
+      "id": "m_cosplay_kemono_ear_fox",
+      "labelZh": "狐耳",
+      "labelJa": "狐耳",
+      "assetName": "RCosplayPartsEarFox",
+      "seriesId": "kemono",
+      "seriesLabelZh": "兽耳绒尾套装"
+    },
+    {
+      "id": "m_cosplay_kemono_foot",
+      "labelZh": "鞋子",
+      "labelJa": "靴",
+      "assetName": "RCosplayPartsFoot",
+      "seriesId": "kemono",
+      "seriesLabelZh": "兽耳绒尾套装"
+    },
+    {
+      "id": "m_cosplay_kemono_hand",
+      "labelZh": "手套",
+      "labelJa": "手袋",
+      "assetName": "RCosplayPartsHand",
+      "seriesId": "kemono",
+      "seriesLabelZh": "兽耳绒尾套装"
+    },
+    {
+      "id": "m_cosplay_kemono_tail",
+      "labelZh": "尾巴",
+      "labelJa": "尻尾",
+      "assetName": "RCosplayPartsTaio",
+      "seriesId": "kemono",
+      "seriesLabelZh": "兽耳绒尾套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_boots",
+      "labelZh": "靴子",
+      "labelJa": "ブーツ",
+      "assetName": "RCosplayPartsBoots",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_colllar",
+      "labelZh": "项圈",
+      "labelJa": "首輪",
+      "assetName": "RCosplayPartsCollar",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_ear",
+      "labelZh": "耳朵",
+      "labelJa": "耳",
+      "assetName": "RCosplayPartsEar",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_full_face",
+      "labelZh": "全罩面具",
+      "labelJa": "フルフェイス",
+      "assetName": "RCosplayPartsFullFace",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_glove",
+      "labelZh": "手套",
+      "labelJa": "グローブ",
+      "assetName": "RCosplayPartsGlove",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_head",
+      "labelZh": "头部饰品",
+      "labelJa": "ヘッド",
+      "assetName": "RCosplayPartsHead",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_hip_belt",
+      "labelZh": "臀带",
+      "labelJa": "ヒップベルト",
+      "assetName": "RCosplayParts HipBelt",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_nippless",
+      "labelZh": "乳贴",
+      "labelJa": "ニップレス",
+      "assetName": "RCosplayPartsNippless",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_tail",
+      "labelZh": "尾巴",
+      "labelJa": "尻尾",
+      "assetName": "RCosplayPartsTail",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_latex_pony_tops",
+      "labelZh": "上装",
+      "labelJa": "トップス",
+      "assetName": "RCosplayPartsTops",
+      "seriesId": "latex_pony",
+      "seriesLabelZh": "乳胶小马套装"
+    },
+    {
+      "id": "m_cosplay_maid_ankle_belt",
+      "labelZh": "脚踝皮带",
+      "labelJa": "アンクルベルト",
+      "assetName": "RCosplayPartsAnkleBelt",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_apron",
+      "labelZh": "围裙",
+      "labelJa": "エプロン",
+      "assetName": "RCosplayPartsApron",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_bag",
+      "labelZh": "腿包",
+      "labelJa": "レッグバッグ",
+      "assetName": "RCosplayPartsLegBag",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_choker",
+      "labelZh": "颈圈",
+      "labelJa": "チョーカー",
+      "assetName": "RCosplayPartsChoker",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_harness_belt",
+      "labelZh": "束缚腰带",
+      "labelJa": "ハーネスベルト",
+      "assetName": "RCosplayPartsBelt",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_onepiece",
+      "labelZh": "连衣裙",
+      "labelJa": "ワンピース",
+      "assetName": "RCosplayPartsOnepiece",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_ribbon",
+      "labelZh": "丝带",
+      "labelJa": "リボン",
+      "assetName": "RCosplayPartsRibbon",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_shoes",
+      "labelZh": "乐福鞋",
+      "labelJa": "ローファー",
+      "assetName": "RCosplayPartsLoafer",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_sleeve",
+      "labelZh": "袖子",
+      "labelJa": "袖",
+      "assetName": "RCosplayPartsSleeve",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_maid_stocking",
+      "labelZh": "丝袜",
+      "labelJa": "ストッキング",
+      "assetName": "RCosplayPartsStocking",
+      "seriesId": "maid",
+      "seriesLabelZh": "战术女仆套装"
+    },
+    {
+      "id": "m_cosplay_ninja_boots",
+      "labelZh": "靴子",
+      "labelJa": "ブーツ",
+      "assetName": "RCosplayPartsBoots",
+      "seriesId": "ninja",
+      "seriesLabelZh": "忍者套装"
+    },
+    {
+      "id": "m_cosplay_ninja_mask",
+      "labelZh": "面罩",
+      "labelJa": "マスク",
+      "assetName": "RCosplayPartsMask",
+      "seriesId": "ninja",
+      "seriesLabelZh": "忍者套装"
+    },
+    {
+      "id": "m_cosplay_ninja_omen",
+      "labelZh": "面具",
+      "labelJa": "お面",
+      "assetName": "RCosplayPartsOmen",
+      "seriesId": "ninja",
+      "seriesLabelZh": "忍者套装"
+    },
+    {
+      "id": "m_cosplay_ninja_pants",
+      "labelZh": "内裤",
+      "labelJa": "パンツ",
+      "assetName": "RCosplayPartsPants",
+      "seriesId": "ninja",
+      "seriesLabelZh": "忍者套装"
+    },
+    {
+      "id": "m_cosplay_ninja_sleeve",
+      "labelZh": "袖子",
+      "labelJa": "袖",
+      "assetName": "RCosplayPartsSleeve",
+      "seriesId": "ninja",
+      "seriesLabelZh": "忍者套装"
+    },
+    {
+      "id": "m_cosplay_ninja_tops",
+      "labelZh": "上装",
+      "labelJa": "トップス",
+      "assetName": "RCosplayPartsTop",
+      "seriesId": "ninja",
+      "seriesLabelZh": "忍者套装"
+    },
+    {
+      "id": "黒マスク",
+      "labelZh": "黑面罩",
+      "labelJa": "黒マスク",
+      "assetName": "RCosplayPartsOriginalMaskBlack",
+      "seriesId": "other",
+      "seriesLabelZh": "其他服装"
+    },
+    {
+      "id": "黒メガネ",
+      "labelZh": "黑眼镜",
+      "labelJa": "黒メガネ",
+      "assetName": "RCosplayPartsOriginalGlassesBlack",
+      "seriesId": "other",
+      "seriesLabelZh": "其他服装"
+    },
+    {
+      "id": "m_cosplay_school_gal_bag",
+      "labelZh": "包",
+      "labelJa": "バッグ",
+      "assetName": "RCosplayPartsBag",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_blazer",
+      "labelZh": "西服外套",
+      "labelJa": "ブレザー",
+      "assetName": "RCosplayPartsWinterBlazer",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_bracelet",
+      "labelZh": "手链",
+      "labelJa": "ブレスレット",
+      "assetName": "RCosplayPartsBracelet",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_cardigan_summer",
+      "labelZh": "夏季开衫",
+      "labelJa": "カーディガン（夏）",
+      "assetName": "RCosplayPartsSummerCardigan",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_cardigan_winter",
+      "labelZh": "冬季开衫",
+      "labelJa": "カーディガン（冬）",
+      "assetName": "RCosplayPartsWinterCardigan",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_earing",
+      "labelZh": "耳环",
+      "labelJa": "イヤリング",
+      "assetName": "RCosplayPartsEaring",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_necklace",
+      "labelZh": "项链",
+      "labelJa": "ネックレス",
+      "assetName": "RCosplayPartsNecklace",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_necktie",
+      "labelZh": "领带",
+      "labelJa": "ネクタイ",
+      "assetName": "RCosplayPartsWinterTie",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_ribbon",
+      "labelZh": "丝带",
+      "labelJa": "リボン",
+      "assetName": "RCosplayPartsRibbon",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_shirt_summer",
+      "labelZh": "夏季衬衫",
+      "labelJa": "シャツ（夏）",
+      "assetName": "RCosplayParttSummerShirt",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_shirt_winter",
+      "labelZh": "冬季衬衫",
+      "labelJa": "シャツ（冬）",
+      "assetName": "RCosplayPartsWinterShirt",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_shoes",
+      "labelZh": "鞋子",
+      "labelJa": "靴",
+      "assetName": "RCosplayPartsShoes",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_skirt",
+      "labelZh": "裙子",
+      "labelJa": "スカート",
+      "assetName": "RCosplayPartsSkirt",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_gal_sockes",
+      "labelZh": "袜子",
+      "labelJa": "靴下",
+      "assetName": "RCosplayPartsSocks",
+      "seriesId": "school_gal",
+      "seriesLabelZh": "辣妹校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_bag",
+      "labelZh": "背包",
+      "labelJa": "リュック",
+      "assetName": "RCosplayPartsBag",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_hoodie",
+      "labelZh": "连帽衫",
+      "labelJa": "パーカー",
+      "assetName": "RCosplayPartsHoodie",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_necktie",
+      "labelZh": "领带",
+      "labelJa": "ネクタイ",
+      "assetName": "RCosplayPartsTie",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_ribbon",
+      "labelZh": "丝带",
+      "labelJa": "リボン",
+      "assetName": "RCosplayPartsRibbon",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_shirt",
+      "labelZh": "衬衫",
+      "labelJa": "シャツ",
+      "assetName": "RCosplayPartsShirts",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_shoes",
+      "labelZh": "鞋子",
+      "labelJa": "靴",
+      "assetName": "RCosplayPartsShoes",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_skirt",
+      "labelZh": "裙子",
+      "labelJa": "スカート",
+      "assetName": "RCosplayPartsSkirts",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_school_hoodie_socks",
+      "labelZh": "袜子",
+      "labelJa": "靴下",
+      "assetName": "RCosplayPartsSocks",
+      "seriesId": "school_hoodie",
+      "seriesLabelZh": "连帽卫衣校服套装"
+    },
+    {
+      "id": "m_cosplay_sister_arm",
+      "labelZh": "臂端花边",
+      "labelJa": "腕フリル",
+      "assetName": "RCosplayPartsArm",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_cloth",
+      "labelZh": "上装",
+      "labelJa": "トップス",
+      "assetName": "RCosplayPartsCloth",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_collar",
+      "labelZh": "颈巾",
+      "labelJa": "首布",
+      "assetName": "RCosplayPartsSisterCollar",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_curtain",
+      "labelZh": "胸帘",
+      "labelJa": "胸カーテン",
+      "assetName": "RCosplayPartsBreastCurtain",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_face",
+      "labelZh": "面纱",
+      "labelJa": "顔ベール",
+      "assetName": "RCosplayPartsFace",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_head",
+      "labelZh": "头纱",
+      "labelJa": "ベール",
+      "assetName": "RCosplayPartsHead",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_leotard",
+      "labelZh": "连体衣",
+      "labelJa": "レオタード",
+      "assetName": "RCosplayPartsLeotard",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_pants",
+      "labelZh": "内裤",
+      "labelJa": "パンティー",
+      "assetName": "RCosplayPartsPants",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_shoes",
+      "labelZh": "鞋子",
+      "labelJa": "靴",
+      "assetName": "RCosplayPartsShoes",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_shoulder",
+      "labelZh": "肩部花边",
+      "labelJa": "肩フリル",
+      "assetName": "RCosplayPartsShoulder",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_sister_socks",
+      "labelZh": "袜子",
+      "labelJa": "靴下",
+      "assetName": "RCosplayPartsSocks",
+      "seriesId": "sister",
+      "seriesLabelZh": "修女 / 教团套装"
+    },
+    {
+      "id": "m_cosplay_succubus_cosplay_horn",
+      "labelZh": "角",
+      "labelJa": "角",
+      "assetName": "RCosplayPartsHorn",
+      "seriesId": "succubus",
+      "seriesLabelZh": "魅魔套装"
+    },
+    {
+      "id": "m_cosplay_succubus_cosplay_pants",
+      "labelZh": "内裤",
+      "labelJa": "パンツ",
+      "assetName": "RCosplayPartsPants",
+      "seriesId": "succubus",
+      "seriesLabelZh": "魅魔套装"
+    },
+    {
+      "id": "m_cosplay_succubus_cosplay_skirt",
+      "labelZh": "裙子",
+      "labelJa": "スカート",
+      "assetName": "RCosplayPartsSkirts",
+      "seriesId": "succubus",
+      "seriesLabelZh": "魅魔套装"
+    },
+    {
+      "id": "m_cosplay_succubus_cosplay_tail",
+      "labelZh": "尾巴",
+      "labelJa": "尻尾",
+      "assetName": "RCosplayPartsTail",
+      "seriesId": "succubus",
+      "seriesLabelZh": "魅魔套装"
+    },
+    {
+      "id": "m_cosplay_succubus_cosplay_tops",
+      "labelZh": "上装",
+      "labelJa": "トップス",
+      "assetName": "RCosplayPartsTops",
+      "seriesId": "succubus",
+      "seriesLabelZh": "魅魔套装"
+    },
+    {
+      "id": "m_cosplay_succubus_cosplay_wing",
+      "labelZh": "翅膀",
+      "labelJa": "翼",
+      "assetName": "RCosplayPartsWing",
+      "seriesId": "succubus",
+      "seriesLabelZh": "魅魔套装"
+    },
+    {
+      "id": "m_cosplay_suit_chic_card",
+      "labelZh": "卡片",
+      "labelJa": "カード",
+      "assetName": "RCosplayPartsIdCard",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_chic_jacket",
+      "labelZh": "夹克",
+      "labelJa": "ジャケット",
+      "assetName": "RCosplayPartsJacket",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_chic_pants",
+      "labelZh": "西装裤",
+      "labelJa": "スーツパンツ",
+      "assetName": "RCosplayPartsPants",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_chic_panty",
+      "labelZh": "内裤",
+      "labelJa": "パンツ",
+      "assetName": "RCosplayPartsPanty",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_chic_shirt",
+      "labelZh": "衬衫",
+      "labelJa": "シャツ",
+      "assetName": "RCosplayPartsShirt",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_chic_shoes",
+      "labelZh": "鞋子",
+      "labelJa": "靴",
+      "assetName": "RCosplayPartsShoes",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_chic_skirt",
+      "labelZh": "裙子",
+      "labelJa": "スカート",
+      "assetName": "RCosplayPartsSkirt",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_chic_stocking",
+      "labelZh": "丝袜",
+      "labelJa": "ストッキング",
+      "assetName": "RCosplayPartsStocking",
+      "seriesId": "suit_chic",
+      "seriesLabelZh": "职场 OL 套裙"
+    },
+    {
+      "id": "m_cosplay_suit_luxe_chorker",
+      "labelZh": "颈圈",
+      "labelJa": "チョーカー",
+      "assetName": "RCosplayPartsChoker",
+      "seriesId": "suit_luxe",
+      "seriesLabelZh": "高级西装套装"
+    },
+    {
+      "id": "m_cosplay_suit_luxe_jacket",
+      "labelZh": "夹克",
+      "labelJa": "ジャケット",
+      "assetName": "RCosplayPartsIdJacket",
+      "seriesId": "suit_luxe",
+      "seriesLabelZh": "高级西装套装"
+    },
+    {
+      "id": "m_cosplay_suit_luxe_pants",
+      "labelZh": "西装裤",
+      "labelJa": "スーツパンツ",
+      "assetName": "RCosplayPartsIdPants",
+      "seriesId": "suit_luxe",
+      "seriesLabelZh": "高级西装套装"
+    },
+    {
+      "id": "m_cosplay_suit_luxe_shoes",
+      "labelZh": "鞋子",
+      "labelJa": "靴",
+      "assetName": "RCosplayPartsIdShoes",
+      "seriesId": "suit_luxe",
+      "seriesLabelZh": "高级西装套装"
+    },
+    {
+      "id": "m_cosplay_suit_luxe_tops",
+      "labelZh": "上装",
+      "labelJa": "トップス",
+      "assetName": "RCosplayPartsIdTop",
+      "seriesId": "suit_luxe",
+      "seriesLabelZh": "高级西装套装"
+    },
+    {
+      "id": "m_cosplay_sweater_arm",
+      "labelZh": "护臂套",
+      "labelJa": "アームウォーマー",
+      "assetName": "RCosplayPartsArm",
+      "seriesId": "sweater",
+      "seriesLabelZh": "露背毛衣套装"
+    },
+    {
+      "id": "m_cosplay_sweater_leg",
+      "labelZh": "护腿套",
+      "labelJa": "レッグウォーマー",
+      "assetName": "RCosplayPartsLeg",
+      "seriesId": "sweater",
+      "seriesLabelZh": "露背毛衣套装"
+    },
+    {
+      "id": "m_cosplay_sweater_pants",
+      "labelZh": "内裤",
+      "labelJa": "パンツ",
+      "assetName": "RCosplayPartsPanty",
+      "seriesId": "sweater",
+      "seriesLabelZh": "露背毛衣套装"
+    },
+    {
+      "id": "m_cosplay_sweater_tops",
+      "labelZh": "上装",
+      "labelJa": "トップス",
+      "assetName": "RCosplayPartsTops",
+      "seriesId": "sweater",
+      "seriesLabelZh": "露背毛衣套装"
+    },
+    {
+      "id": "m_cosplay_wild_belt",
+      "labelZh": "腰带",
+      "labelJa": "ベルト",
+      "assetName": "RCosplayPartsBelt",
+      "seriesId": "wild_beast",
+      "seriesLabelZh": "野性兽皮套装"
+    },
+    {
+      "id": "m_cosplay_wild_foot_mohu",
+      "labelZh": "脚踝毛绒",
+      "labelJa": "足首モフ",
+      "assetName": "RCosplayPartsFootMohu",
+      "seriesId": "wild_beast",
+      "seriesLabelZh": "野性兽皮套装"
+    },
+    {
+      "id": "m_cosplay_wild_hand_mohu",
+      "labelZh": "手腕毛绒",
+      "labelJa": "手首モフ",
+      "assetName": "RCosplayPartsHandMohu",
+      "seriesId": "wild_beast",
+      "seriesLabelZh": "野性兽皮套装"
+    },
+    {
+      "id": "m_cosplay_wild_neck_mohu",
+      "labelZh": "颈部毛绒",
+      "labelJa": "首モフ",
+      "assetName": "RCosplayPartsNeckMohu",
+      "seriesId": "wild_beast",
+      "seriesLabelZh": "野性兽皮套装"
+    },
+    {
+      "id": "m_cosplay_wild_nippless_mohu",
+      "labelZh": "乳头毛绒贴",
+      "labelJa": "ニップレスモフ",
+      "assetName": "RCosplayPartsNipplesMohu",
+      "seriesId": "wild_beast",
+      "seriesLabelZh": "野性兽皮套装"
+    },
+    {
+      "id": "m_cosplay_wild_pants",
+      "labelZh": "热裤",
+      "labelJa": "ホットパンツ",
+      "assetName": "RCosplayPartsPants",
+      "seriesId": "wild_beast",
+      "seriesLabelZh": "野性兽皮套装"
+    },
+    {
+      "id": "m_cosplay_wild_upper_leg_mohu",
+      "labelZh": "大腿毛绒",
+      "labelJa": "太ももモフ",
+      "assetName": "RCosplayPartsUpperLegMohu",
+      "seriesId": "wild_beast",
+      "seriesLabelZh": "野性兽皮套装"
+    }
+  ],
+  "defaultPresets": [
+    {
+      "id": "preset_bunny",
+      "name": "兔女郎套装",
+      "seriesId": "bunny",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_bunny_ear",
+        "m_cosplay_bunny_harness_top",
+        "m_cosplay_bunny_harness_under",
+        "m_cosplay_bunny_jacket",
+        "m_cosplay_bunny_nippless",
+        "m_cosplay_bunny_shoes",
+        "m_cosplay_bunny_sockes",
+        "m_cosplay_bunny_tops"
+      ]
+    },
+    {
+      "id": "preset_cow",
+      "name": "奶牛比基尼套装",
+      "seriesId": "cow",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_cow_boots",
+        "m_cosplay_cow_bra",
+        "m_cosplay_cow_choker",
+        "m_cosplay_cow_glove",
+        "m_cosplay_cow_hair_band",
+        "m_cosplay_cow_pants",
+        "m_cosplay_cow_tail"
+      ]
+    },
+    {
+      "id": "preset_sister",
+      "name": "修女 / 教团套装",
+      "seriesId": "sister",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_sister_arm",
+        "m_cosplay_sister_cloth",
+        "m_cosplay_sister_collar",
+        "m_cosplay_sister_curtain",
+        "m_cosplay_sister_face",
+        "m_cosplay_sister_head",
+        "m_cosplay_sister_leotard",
+        "m_cosplay_sister_pants",
+        "m_cosplay_sister_shoes",
+        "m_cosplay_sister_shoulder",
+        "m_cosplay_sister_socks"
+      ]
+    },
+    {
+      "id": "preset_glossy",
+      "name": "漆皮亮面套装",
+      "seriesId": "glossy",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_glossy_boots",
+        "m_cosplay_glossy_jacket",
+        "m_cosplay_glossy_knit"
+      ]
+    },
+    {
+      "id": "preset_jump_suit",
+      "name": "连体工装套装",
+      "seriesId": "jump_suit",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_jump_suit_boots",
+        "m_cosplay_jump_suit_suit"
+      ]
+    },
+    {
+      "id": "preset_latex_pony",
+      "name": "乳胶小马套装",
+      "seriesId": "latex_pony",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_latex_pony_boots",
+        "m_cosplay_latex_pony_colllar",
+        "m_cosplay_latex_pony_ear",
+        "m_cosplay_latex_pony_full_face",
+        "m_cosplay_latex_pony_glove",
+        "m_cosplay_latex_pony_head",
+        "m_cosplay_latex_pony_hip_belt",
+        "m_cosplay_latex_pony_nippless",
+        "m_cosplay_latex_pony_tail",
+        "m_cosplay_latex_pony_tops"
+      ]
+    },
+    {
+      "id": "preset_jailer",
+      "name": "狱警套装",
+      "seriesId": "jailer",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_jailer_bag",
+        "m_cosplay_jailer_boots",
+        "m_cosplay_jailer_cap",
+        "m_cosplay_jailer_jacket",
+        "m_cosplay_jailer_pants",
+        "m_cosplay_jailer_reotard"
+      ]
+    },
+    {
+      "id": "preset_kemono",
+      "name": "兽耳绒尾套装",
+      "seriesId": "kemono",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_kemono_ear_cat",
+        "m_cosplay_kemono_ear_fox",
+        "m_cosplay_kemono_foot",
+        "m_cosplay_kemono_hand",
+        "m_cosplay_kemono_tail"
+      ]
+    },
+    {
+      "id": "preset_ninja",
+      "name": "忍者套装",
+      "seriesId": "ninja",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_ninja_boots",
+        "m_cosplay_ninja_mask",
+        "m_cosplay_ninja_omen",
+        "m_cosplay_ninja_pants",
+        "m_cosplay_ninja_sleeve",
+        "m_cosplay_ninja_tops"
+      ]
+    },
+    {
+      "id": "preset_school_gal",
+      "name": "辣妹校服套装",
+      "seriesId": "school_gal",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_school_gal_bag",
+        "m_cosplay_school_gal_blazer",
+        "m_cosplay_school_gal_bracelet",
+        "m_cosplay_school_gal_cardigan_summer",
+        "m_cosplay_school_gal_cardigan_winter",
+        "m_cosplay_school_gal_earing",
+        "m_cosplay_school_gal_necklace",
+        "m_cosplay_school_gal_necktie",
+        "m_cosplay_school_gal_ribbon",
+        "m_cosplay_school_gal_shirt_summer",
+        "m_cosplay_school_gal_shirt_winter",
+        "m_cosplay_school_gal_shoes",
+        "m_cosplay_school_gal_skirt",
+        "m_cosplay_school_gal_sockes"
+      ]
+    },
+    {
+      "id": "preset_school_hoodie",
+      "name": "连帽卫衣校服套装",
+      "seriesId": "school_hoodie",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_school_hoodie_bag",
+        "m_cosplay_school_hoodie_hoodie",
+        "m_cosplay_school_hoodie_necktie",
+        "m_cosplay_school_hoodie_ribbon",
+        "m_cosplay_school_hoodie_shirt",
+        "m_cosplay_school_hoodie_shoes",
+        "m_cosplay_school_hoodie_skirt",
+        "m_cosplay_school_hoodie_socks"
+      ]
+    },
+    {
+      "id": "preset_succubus",
+      "name": "魅魔套装",
+      "seriesId": "succubus",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_succubus_cosplay_horn",
+        "m_cosplay_succubus_cosplay_pants",
+        "m_cosplay_succubus_cosplay_skirt",
+        "m_cosplay_succubus_cosplay_tail",
+        "m_cosplay_succubus_cosplay_tops",
+        "m_cosplay_succubus_cosplay_wing"
+      ]
+    },
+    {
+      "id": "preset_suit_chic",
+      "name": "职场 OL 套裙",
+      "seriesId": "suit_chic",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_suit_chic_card",
+        "m_cosplay_suit_chic_jacket",
+        "m_cosplay_suit_chic_pants",
+        "m_cosplay_suit_chic_panty",
+        "m_cosplay_suit_chic_shirt",
+        "m_cosplay_suit_chic_shoes",
+        "m_cosplay_suit_chic_skirt",
+        "m_cosplay_suit_chic_stocking"
+      ]
+    },
+    {
+      "id": "preset_suit_luxe",
+      "name": "高级西装套装",
+      "seriesId": "suit_luxe",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_suit_luxe_chorker",
+        "m_cosplay_suit_luxe_jacket",
+        "m_cosplay_suit_luxe_pants",
+        "m_cosplay_suit_luxe_shoes",
+        "m_cosplay_suit_luxe_tops"
+      ]
+    },
+    {
+      "id": "preset_sweater",
+      "name": "露背毛衣套装",
+      "seriesId": "sweater",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_sweater_arm",
+        "m_cosplay_sweater_leg",
+        "m_cosplay_sweater_pants",
+        "m_cosplay_sweater_tops"
+      ]
+    },
+    {
+      "id": "preset_maid",
+      "name": "战术女仆套装",
+      "seriesId": "maid",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_maid_ankle_belt",
+        "m_cosplay_maid_apron",
+        "m_cosplay_maid_bag",
+        "m_cosplay_maid_choker",
+        "m_cosplay_maid_harness_belt",
+        "m_cosplay_maid_onepiece",
+        "m_cosplay_maid_ribbon",
+        "m_cosplay_maid_shoes",
+        "m_cosplay_maid_sleeve",
+        "m_cosplay_maid_stocking"
+      ]
+    },
+    {
+      "id": "preset_wild_beast",
+      "name": "野性兽皮套装",
+      "seriesId": "wild_beast",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_wild_belt",
+        "m_cosplay_wild_foot_mohu",
+        "m_cosplay_wild_hand_mohu",
+        "m_cosplay_wild_neck_mohu",
+        "m_cosplay_wild_nippless_mohu",
+        "m_cosplay_wild_pants",
+        "m_cosplay_wild_upper_leg_mohu"
+      ]
+    }
+  ]
+}

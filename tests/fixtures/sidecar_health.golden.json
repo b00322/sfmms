@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "status": "ok",
+  "extractorVersion": "0.1.0",
+  "dotnetRuntime": "8.0",
+  "supportedUnityVersions": ["2022.3.62f2", "2022.3.62f2c1"],
+  "capabilities": {
+    "officialDataUnity3d": false,
+    "modAssetBundle": false,
+    "terrainMesh": false,
+    "colliderExport": false,
+    "textureDecode": false
+  },
+  "warnings": []
+}

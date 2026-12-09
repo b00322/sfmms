@@ -1,0 +1,1167 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "SFM_custom_mission.dll + ExposureUnnoticed2.Master.Action.ActionType (IL2CPP 116 items) + 324 V1 corpus",
+  "v1Scripts": [
+    {
+      "type": "setStage",
+      "labelZh": "切换地图 / 昼夜",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "stage",
+          "kind": "stage",
+          "required": false,
+          "labelZh": "目标地图（可留空仅切昼夜）"
+        },
+        {
+          "name": "daytime",
+          "kind": "boolean",
+          "required": false,
+          "labelZh": "是否白天"
+        }
+      ]
+    },
+    {
+      "type": "setPlayerPosition",
+      "labelZh": "传送玩家位置与朝向",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "x",
+          "kind": "number",
+          "required": true,
+          "labelZh": "X 坐标"
+        },
+        {
+          "name": "y",
+          "kind": "number",
+          "required": true,
+          "labelZh": "Y 坐标"
+        },
+        {
+          "name": "z",
+          "kind": "number",
+          "required": true,
+          "labelZh": "Z 坐标"
+        },
+        {
+          "name": "rx",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转四元数 rx"
+        },
+        {
+          "name": "ry",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转四元数 ry"
+        },
+        {
+          "name": "rz",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转四元数 rz"
+        },
+        {
+          "name": "rw",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转四元数 rw"
+        },
+        {
+          "name": "stage",
+          "kind": "stage",
+          "required": false,
+          "labelZh": "附带地图（可选）"
+        }
+      ]
+    },
+    {
+      "type": "setCheckpoint",
+      "labelZh": "强制跳转检查点（仅违例钩子）",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onviolatecondition"
+      ],
+      "fields": [
+        {
+          "name": "selectortype",
+          "kind": "selectorType",
+          "required": true,
+          "labelZh": "选择方式"
+        },
+        {
+          "name": "id",
+          "kind": "checkpointId",
+          "required": false,
+          "labelZh": "目标节点 ID（SpecificId）"
+        },
+        {
+          "name": "ids",
+          "kind": "checkpointIdList",
+          "required": false,
+          "labelZh": "随机节点 ID 列表（RandomId）"
+        }
+      ]
+    },
+    {
+      "type": "dropItem",
+      "labelZh": "在场景掉落物品",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "itemtype",
+          "kind": "dropItemType",
+          "required": true,
+          "labelZh": "物品类型"
+        },
+        {
+          "name": "stage",
+          "kind": "stage",
+          "required": true,
+          "labelZh": "所在地图"
+        },
+        {
+          "name": "x",
+          "kind": "number",
+          "required": true,
+          "labelZh": "X 坐标"
+        },
+        {
+          "name": "y",
+          "kind": "number",
+          "required": true,
+          "labelZh": "Y 坐标"
+        },
+        {
+          "name": "z",
+          "kind": "number",
+          "required": true,
+          "labelZh": "Z 坐标"
+        },
+        {
+          "name": "rx",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转 rx"
+        },
+        {
+          "name": "ry",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转 ry"
+        },
+        {
+          "name": "rz",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转 rz"
+        },
+        {
+          "name": "rw",
+          "kind": "number",
+          "required": false,
+          "labelZh": "旋转 rw"
+        },
+        {
+          "name": "compasshidden",
+          "kind": "boolean",
+          "required": false,
+          "labelZh": "隐藏指南针图标"
+        },
+        {
+          "name": "outlinehidden",
+          "kind": "boolean",
+          "required": false,
+          "labelZh": "隐藏轮廓高亮"
+        }
+      ]
+    },
+    {
+      "type": "collectItem",
+      "labelZh": "回收场景物品",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "itemtype",
+          "kind": "dropItemType",
+          "required": true,
+          "labelZh": "物品类型"
+        },
+        {
+          "name": "stage",
+          "kind": "stage",
+          "required": false,
+          "labelZh": "所在地图（可选）"
+        },
+        {
+          "name": "x",
+          "kind": "number",
+          "required": false,
+          "labelZh": "X 坐标"
+        },
+        {
+          "name": "y",
+          "kind": "number",
+          "required": false,
+          "labelZh": "Y 坐标"
+        },
+        {
+          "name": "z",
+          "kind": "number",
+          "required": false,
+          "labelZh": "Z 坐标"
+        }
+      ]
+    },
+    {
+      "type": "equipCosplay",
+      "labelZh": "穿戴服装部件 / 套装",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "parts",
+          "kind": "cosplayPartList",
+          "required": true,
+          "labelZh": "服装部件列表"
+        }
+      ]
+    },
+    {
+      "type": "unequipCosplay",
+      "labelZh": "脱下指定服装部件",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "parts",
+          "kind": "cosplayPartList",
+          "required": true,
+          "labelZh": "服装部件列表"
+        }
+      ]
+    },
+    {
+      "type": "unequipAllCosplay",
+      "labelZh": "脱下全部服装部件",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": []
+    },
+    {
+      "type": "equipAdultToy",
+      "labelZh": "装备成人玩具",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "parts",
+          "kind": "adultToyList",
+          "required": true,
+          "labelZh": "玩具列表"
+        }
+      ]
+    },
+    {
+      "type": "unequipAdultToy",
+      "labelZh": "卸下成人玩具",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "parts",
+          "kind": "adultToyList",
+          "required": false,
+          "labelZh": "玩具列表（留空视版本）"
+        }
+      ]
+    },
+    {
+      "type": "lockHandcuffs",
+      "labelZh": "戴上手铐",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "handcuffstype",
+          "kind": "handcuffType",
+          "required": true,
+          "labelZh": "手铐类型"
+        },
+        {
+          "name": "attachtoobject",
+          "kind": "boolean",
+          "required": false,
+          "labelZh": "固定在场景物体上"
+        },
+        {
+          "name": "duration",
+          "kind": "number",
+          "required": false,
+          "labelZh": "定时秒数（TimerHandcuff）"
+        }
+      ]
+    },
+    {
+      "type": "unlockHandcuffs",
+      "labelZh": "解开手铐",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": []
+    },
+    {
+      "type": "setVibrator",
+      "labelZh": "设置跳蛋/震动档位",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "level",
+          "kind": "vibrationLevel",
+          "required": true,
+          "labelZh": "震动档位"
+        }
+      ]
+    },
+    {
+      "type": "setPiston",
+      "labelZh": "设置活塞机档位",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "level",
+          "kind": "vibrationLevel",
+          "required": true,
+          "labelZh": "活塞档位"
+        }
+      ]
+    },
+    {
+      "type": "setAction",
+      "labelZh": "强制触发玩家动作",
+      "compatibility": "core",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "action",
+          "kind": "playerAction",
+          "required": true,
+          "labelZh": "动作名称"
+        },
+        {
+          "name": "duration",
+          "kind": "number",
+          "required": false,
+          "labelZh": "持续时间（可选）"
+        }
+      ]
+    },
+    {
+      "type": "setTitRotor",
+      "labelZh": "设置乳头跳蛋档位（社区扩展）",
+      "compatibility": "extended",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "level",
+          "kind": "vibrationLevel",
+          "required": true,
+          "labelZh": "档位"
+        }
+      ]
+    },
+    {
+      "type": "addRP",
+      "labelZh": "增减 RP（社区扩展）",
+      "compatibility": "extended",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": [
+        {
+          "name": "amount",
+          "kind": "number",
+          "required": true,
+          "labelZh": "RP 数量"
+        }
+      ]
+    },
+    {
+      "type": "saveMissionProgress",
+      "labelZh": "保存任务进度（社区扩展）",
+      "compatibility": "extended",
+      "allowedHooks": [
+        "onmetcondition",
+        "onviolatecondition",
+        "oncomplete"
+      ],
+      "fields": []
+    }
+  ],
+  "playerActions": [
+    {
+      "id": "None",
+      "enumValue": -1,
+      "labelZh": "无动作 / 取消动作",
+      "category": "interaction"
+    },
+    {
+      "id": "OldOnaniNormal",
+      "enumValue": 0,
+      "labelZh": "OldOnaniNormal",
+      "category": "interaction"
+    },
+    {
+      "id": "OldGanimataWalk",
+      "enumValue": 1,
+      "labelZh": "OldGanimataWalk",
+      "category": "interaction"
+    },
+    {
+      "id": "Pinpon",
+      "enumValue": 2,
+      "labelZh": "按门铃",
+      "category": "interaction"
+    },
+    {
+      "id": "ConbiniTakeGoods",
+      "enumValue": 3,
+      "labelZh": "便利店拿取商品",
+      "category": "interaction"
+    },
+    {
+      "id": "CrouchCry",
+      "enumValue": 4,
+      "labelZh": "CrouchCry",
+      "category": "interaction"
+    },
+    {
+      "id": "EatMedicine",
+      "enumValue": 5,
+      "labelZh": "EatMedicine",
+      "category": "interaction"
+    },
+    {
+      "id": "SadHandcuffAtMap",
+      "enumValue": 6,
+      "labelZh": "SadHandcuffAtMap",
+      "category": "interaction"
+    },
+    {
+      "id": "SwitchTimeStop",
+      "enumValue": 7,
+      "labelZh": "SwitchTimeStop",
+      "category": "interaction"
+    },
+    {
+      "id": "SwitchPistonMachine",
+      "enumValue": 8,
+      "labelZh": "SwitchPistonMachine",
+      "category": "interaction"
+    },
+    {
+      "id": "PickingCoat",
+      "enumValue": 10000,
+      "labelZh": "PickingCoat",
+      "category": "interaction"
+    },
+    {
+      "id": "Pick",
+      "enumValue": 10001,
+      "labelZh": "拾取",
+      "category": "interaction"
+    },
+    {
+      "id": "Drop",
+      "enumValue": 10002,
+      "labelZh": "放下",
+      "category": "interaction"
+    },
+    {
+      "id": "ChangeClothes",
+      "enumValue": 10003,
+      "labelZh": "ChangeClothes",
+      "category": "interaction"
+    },
+    {
+      "id": "DroppingClothes",
+      "enumValue": 10004,
+      "labelZh": "DroppingClothes",
+      "category": "interaction"
+    },
+    {
+      "id": "HandOver",
+      "enumValue": 10005,
+      "labelZh": "递出物品",
+      "category": "interaction"
+    },
+    {
+      "id": "InsertAnalPlug",
+      "enumValue": 10006,
+      "labelZh": "插入肛塞",
+      "category": "interaction"
+    },
+    {
+      "id": "ExtractAnalPlug",
+      "enumValue": 10007,
+      "labelZh": "拔出肛塞",
+      "category": "interaction"
+    },
+    {
+      "id": "CommonEquip",
+      "enumValue": 10008,
+      "labelZh": "CommonEquip",
+      "category": "interaction"
+    },
+    {
+      "id": "IntoWasher",
+      "enumValue": 10009,
+      "labelZh": "IntoWasher",
+      "category": "interaction"
+    },
+    {
+      "id": "TakeFromWasher",
+      "enumValue": 10010,
+      "labelZh": "TakeFromWasher",
+      "category": "interaction"
+    },
+    {
+      "id": "UseBuyMachine",
+      "enumValue": 10011,
+      "labelZh": "使用自动售货机",
+      "category": "interaction"
+    },
+    {
+      "id": "DrinkWater",
+      "enumValue": 10012,
+      "labelZh": "喝水",
+      "category": "interaction"
+    },
+    {
+      "id": "PeeNormal",
+      "enumValue": 10013,
+      "labelZh": "普通如厕",
+      "category": "interaction"
+    },
+    {
+      "id": "TakeOffPants",
+      "enumValue": 10014,
+      "labelZh": "脱内裤",
+      "category": "interaction"
+    },
+    {
+      "id": "TakeOnPants",
+      "enumValue": 10015,
+      "labelZh": "穿内裤",
+      "category": "interaction"
+    },
+    {
+      "id": "TakeOffBra",
+      "enumValue": 10016,
+      "labelZh": "脱胸罩",
+      "category": "interaction"
+    },
+    {
+      "id": "TakeOnBra",
+      "enumValue": 10017,
+      "labelZh": "穿胸罩",
+      "category": "interaction"
+    },
+    {
+      "id": "Sad",
+      "enumValue": 10018,
+      "labelZh": "Sad",
+      "category": "interaction"
+    },
+    {
+      "id": "AttachHandcuffs",
+      "enumValue": 10019,
+      "labelZh": "背后上铐",
+      "category": "interaction"
+    },
+    {
+      "id": "PutHandcuffsOnMap",
+      "enumValue": 10020,
+      "labelZh": "在场景固定手铐",
+      "category": "interaction"
+    },
+    {
+      "id": "HandcuffsAtMap",
+      "enumValue": 10021,
+      "labelZh": "被固定在场景物体上铐",
+      "category": "interaction"
+    },
+    {
+      "id": "UnlockHandcuffsAtMap",
+      "enumValue": 10022,
+      "labelZh": "解开场景固定手铐",
+      "category": "interaction"
+    },
+    {
+      "id": "AttachEyeMask",
+      "enumValue": 10023,
+      "labelZh": "佩戴眼罩",
+      "category": "interaction"
+    },
+    {
+      "id": "SwitchVibrator",
+      "enumValue": 10024,
+      "labelZh": "切换跳蛋",
+      "category": "interaction"
+    },
+    {
+      "id": "PickUpItem",
+      "enumValue": 10025,
+      "labelZh": "拾取物品",
+      "category": "interaction"
+    },
+    {
+      "id": "SitDown",
+      "enumValue": 10026,
+      "labelZh": "坐下",
+      "category": "interaction"
+    },
+    {
+      "id": "StandUp",
+      "enumValue": 10027,
+      "labelZh": "站起",
+      "category": "interaction"
+    },
+    {
+      "id": "PutDildoFloor",
+      "enumValue": 10028,
+      "labelZh": "放置地面假阳具",
+      "category": "interaction"
+    },
+    {
+      "id": "PutDildoWall",
+      "enumValue": 10029,
+      "labelZh": "放置墙壁假阳具",
+      "category": "interaction"
+    },
+    {
+      "id": "UseDildoFloorPussy1",
+      "enumValue": 10030,
+      "labelZh": "地面假阳具（阴道·阶段1）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorPussy2",
+      "enumValue": 10031,
+      "labelZh": "地面假阳具（阴道·阶段2）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorPussy3",
+      "enumValue": 10032,
+      "labelZh": "地面假阳具（阴道·阶段3）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorPussy4",
+      "enumValue": 10033,
+      "labelZh": "地面假阳具（阴道·阶段4）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorPussy5",
+      "enumValue": 10034,
+      "labelZh": "地面假阳具（阴道·阶段5）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorAnal1",
+      "enumValue": 10035,
+      "labelZh": "地面假阳具（肛门·阶段1）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorAnal2",
+      "enumValue": 10036,
+      "labelZh": "地面假阳具（肛门·阶段2）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorAnal3",
+      "enumValue": 10037,
+      "labelZh": "地面假阳具（肛门·阶段3）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorAnal4",
+      "enumValue": 10038,
+      "labelZh": "地面假阳具（肛门·阶段4）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorAnal5",
+      "enumValue": 10039,
+      "labelZh": "地面假阳具（肛门·阶段5）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorFella1",
+      "enumValue": 10040,
+      "labelZh": "地面假阳具（口·阶段1）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorFella2",
+      "enumValue": 10041,
+      "labelZh": "地面假阳具（口·阶段2）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorFella3",
+      "enumValue": 10042,
+      "labelZh": "地面假阳具（口·阶段3）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorFella4",
+      "enumValue": 10043,
+      "labelZh": "地面假阳具（口·阶段4）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorFella5",
+      "enumValue": 10044,
+      "labelZh": "地面假阳具（口·阶段5）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallPussy1",
+      "enumValue": 10045,
+      "labelZh": "墙壁假阳具（阴道·阶段1）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallPussy2",
+      "enumValue": 10046,
+      "labelZh": "墙壁假阳具（阴道·阶段2）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallPussy3",
+      "enumValue": 10047,
+      "labelZh": "墙壁假阳具（阴道·阶段3）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallPussy4",
+      "enumValue": 10048,
+      "labelZh": "墙壁假阳具（阴道·阶段4）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallPussy5",
+      "enumValue": 10049,
+      "labelZh": "墙壁假阳具（阴道·阶段5）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallAnal1",
+      "enumValue": 10050,
+      "labelZh": "墙壁假阳具（肛门·阶段1）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallAnal2",
+      "enumValue": 10051,
+      "labelZh": "墙壁假阳具（肛门·阶段2）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallAnal3",
+      "enumValue": 10052,
+      "labelZh": "墙壁假阳具（肛门·阶段3）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallAnal4",
+      "enumValue": 10053,
+      "labelZh": "墙壁假阳具（肛门·阶段4）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallAnal5",
+      "enumValue": 10054,
+      "labelZh": "墙壁假阳具（肛门·阶段5）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallFella1",
+      "enumValue": 10055,
+      "labelZh": "墙壁假阳具（口·阶段1）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallFella2",
+      "enumValue": 10056,
+      "labelZh": "墙壁假阳具（口·阶段2）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallFella3",
+      "enumValue": 10057,
+      "labelZh": "墙壁假阳具（口·阶段3）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallFella4",
+      "enumValue": 10058,
+      "labelZh": "墙壁假阳具（口·阶段4）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallFella5",
+      "enumValue": 10059,
+      "labelZh": "墙壁假阳具（口·阶段5）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorWaitPussy",
+      "enumValue": 10060,
+      "labelZh": "地面假阳具等待（阴道）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorWaitAnal",
+      "enumValue": 10061,
+      "labelZh": "地面假阳具等待（肛门）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorWaitFella",
+      "enumValue": 10062,
+      "labelZh": "地面假阳具等待（口）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallWaitPussy",
+      "enumValue": 10063,
+      "labelZh": "墙壁假阳具等待（阴道）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallWaitAnal",
+      "enumValue": 10064,
+      "labelZh": "墙壁假阳具等待（肛门）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallWaitFella",
+      "enumValue": 10065,
+      "labelZh": "墙壁假阳具等待（口）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorPussyEcstasyA",
+      "enumValue": 10066,
+      "labelZh": "地面假阳具高潮（阴道）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorAnalEcstasyA",
+      "enumValue": 10067,
+      "labelZh": "地面假阳具高潮（肛门）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoFloorFellaEcstasyA",
+      "enumValue": 10068,
+      "labelZh": "地面假阳具高潮（口）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallPussyEcstasyA",
+      "enumValue": 10076,
+      "labelZh": "墙壁假阳具高潮（阴道）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallAnalEcstasyA",
+      "enumValue": 10077,
+      "labelZh": "墙壁假阳具高潮（肛门）",
+      "category": "dildo"
+    },
+    {
+      "id": "UseDildoWallFellaEcstasyA",
+      "enumValue": 10078,
+      "labelZh": "墙壁假阳具高潮（口）",
+      "category": "dildo"
+    },
+    {
+      "id": "PickDildo",
+      "enumValue": 10100,
+      "labelZh": "收起地面假阳具",
+      "category": "interaction"
+    },
+    {
+      "id": "SitDildo",
+      "enumValue": 10101,
+      "labelZh": "坐姿使用假阳具",
+      "category": "interaction"
+    },
+    {
+      "id": "SitDildoPut",
+      "enumValue": 10102,
+      "labelZh": "SitDildoPut",
+      "category": "interaction"
+    },
+    {
+      "id": "SitDildoPick",
+      "enumValue": 10103,
+      "labelZh": "SitDildoPick",
+      "category": "interaction"
+    },
+    {
+      "id": "SitDildoMoveAnal",
+      "enumValue": 10104,
+      "labelZh": "SitDildoMoveAnal",
+      "category": "interaction"
+    },
+    {
+      "id": "SitDildoMovePussy",
+      "enumValue": 10105,
+      "labelZh": "SitDildoMovePussy",
+      "category": "interaction"
+    },
+    {
+      "id": "PickDildoWall",
+      "enumValue": 10106,
+      "labelZh": "收起墙壁假阳具",
+      "category": "interaction"
+    },
+    {
+      "id": "GanimataWalk",
+      "enumValue": 50000,
+      "labelZh": "叉腿走路",
+      "category": "pose"
+    },
+    {
+      "id": "AhegaoDoublePiece",
+      "enumValue": 50001,
+      "labelZh": "阿嘿颜双V",
+      "category": "pose"
+    },
+    {
+      "id": "HipShake",
+      "enumValue": 50002,
+      "labelZh": "扭臀",
+      "category": "pose"
+    },
+    {
+      "id": "GanimataHip",
+      "enumValue": 50003,
+      "labelZh": "外八四足爬姿",
+      "category": "pose"
+    },
+    {
+      "id": "KaikyakuFella",
+      "enumValue": 50004,
+      "labelZh": "开腿口交姿势",
+      "category": "pose"
+    },
+    {
+      "id": "Dogeza",
+      "enumValue": 50005,
+      "labelZh": "土下座",
+      "category": "pose"
+    },
+    {
+      "id": "DogTintin",
+      "enumValue": 50006,
+      "labelZh": "狗式丁丁姿势",
+      "category": "pose"
+    },
+    {
+      "id": "IBalance",
+      "enumValue": 50007,
+      "labelZh": "I字劈叉平衡",
+      "category": "pose"
+    },
+    {
+      "id": "WakimiseCrouch",
+      "enumValue": 50008,
+      "labelZh": "露腋蹲姿",
+      "category": "pose"
+    },
+    {
+      "id": "MituasiOnani",
+      "enumValue": 50009,
+      "labelZh": "三足自慰",
+      "category": "pose"
+    },
+    {
+      "id": "Tebura",
+      "enumValue": 50010,
+      "labelZh": "手遮胸",
+      "category": "pose"
+    },
+    {
+      "id": "PeeKaikyaku",
+      "enumValue": 50011,
+      "labelZh": "开腿小便",
+      "category": "pose"
+    },
+    {
+      "id": "PeeDog",
+      "enumValue": 50012,
+      "labelZh": "狗式撒尿",
+      "category": "pose"
+    },
+    {
+      "id": "ChikubiRotate",
+      "enumValue": 50013,
+      "labelZh": "玩弄乳头",
+      "category": "pose"
+    },
+    {
+      "id": "OnaniYotuashi",
+      "enumValue": 50014,
+      "labelZh": "狗爬式自慰",
+      "category": "pose"
+    },
+    {
+      "id": "OnaniNeGanimata",
+      "enumValue": 50015,
+      "labelZh": "仰卧自慰",
+      "category": "pose"
+    },
+    {
+      "id": "OnaniNormal",
+      "enumValue": 50016,
+      "labelZh": "坐姿自慰",
+      "category": "pose"
+    },
+    {
+      "id": "NeKataashiage",
+      "enumValue": 50017,
+      "labelZh": "仰卧单腿抬起",
+      "category": "pose"
+    },
+    {
+      "id": "OnaniArmKuri",
+      "enumValue": 50018,
+      "labelZh": "玩弄阴蒂",
+      "category": "pose"
+    },
+    {
+      "id": "OnaniSikoru",
+      "enumValue": 50019,
+      "labelZh": "撸管（扶他）",
+      "category": "pose"
+    },
+    {
+      "id": "GanimataKoshiHeko",
+      "enumValue": 50020,
+      "labelZh": "摆动腰部",
+      "category": "pose"
+    },
+    {
+      "id": "Haigure",
+      "enumValue": 50021,
+      "labelZh": "高叉姿势",
+      "category": "pose"
+    },
+    {
+      "id": "PeeStand",
+      "enumValue": 50022,
+      "labelZh": "站立小便",
+      "category": "pose"
+    },
+    {
+      "id": "DogezaUpHead",
+      "enumValue": 60000,
+      "labelZh": "抬头土下座",
+      "category": "pose"
+    },
+    {
+      "id": "PoseEnd",
+      "enumValue": 60001,
+      "labelZh": "结束姿势",
+      "category": "pose"
+    },
+    {
+      "id": "SexStandBack",
+      "enumValue": 100000,
+      "labelZh": "站立后入性爱",
+      "category": "sex"
+    },
+    {
+      "id": "SexKijoui",
+      "enumValue": 100001,
+      "labelZh": "骑乘位性爱",
+      "category": "sex"
+    }
+  ]
+}

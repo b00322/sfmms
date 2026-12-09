@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "SFM_custom_mission.dll + 324 V1 corpus + GAME_CONSTANTS_REFERENCE.md",
+  "adultToys": [
+    { "id": "Vibrator", "labelZh": "震动棒 / 跳蛋" },
+    { "id": "TitRotor", "labelZh": "乳头跳蛋" },
+    { "id": "KuriRotor", "labelZh": "阴蒂跳蛋" },
+    { "id": "AnalPlug", "labelZh": "肛塞" },
+    { "id": "PistonPussy", "labelZh": "活塞机（阴道）" },
+    { "id": "PistonAnal", "labelZh": "活塞机（肛门）" },
+    { "id": "PistonFuta", "labelZh": "活塞机（扶他）" },
+    { "id": "EyeMask", "labelZh": "眼罩" },
+    { "id": "Handcuff", "labelZh": "普通手铐" },
+    { "id": "KeyHandcuff", "labelZh": "钥匙手铐" },
+    { "id": "TimerHandcuff", "labelZh": "定时手铐" }
+  ],
+  "handcuffTypes": [
+    { "id": "Handcuff", "labelZh": "普通手铐" },
+    { "id": "KeyHandcuff", "labelZh": "钥匙手铐" },
+    { "id": "TimerHandcuff", "labelZh": "定时手铐" }
+  ],
+  "vibrationLevels": [
+    { "id": "Off", "labelZh": "关闭" },
+    { "id": "Low", "labelZh": "低档" },
+    { "id": "Medium", "labelZh": "中档（仅活塞）" },
+    { "id": "High", "labelZh": "高档" },
+    { "id": "Random", "labelZh": "随机档" }
+  ],
+  "dropItemTypes": [
+    { "id": "Coat", "labelZh": "外套", "supportsDrop": true, "supportsItemCondition": true },
+    { "id": "VibeRemocon", "labelZh": "震动器开关", "supportsDrop": true, "supportsItemCondition": true },
+    { "id": "HandcuffKey", "labelZh": "手铐钥匙", "supportsDrop": true, "supportsItemCondition": true },
+    { "id": "DildoFloor", "labelZh": "地面假阳具", "supportsDrop": true, "supportsItemCondition": true },
+    { "id": "DildoWall", "labelZh": "墙壁假阳具", "supportsDrop": true, "supportsItemCondition": true },
+    { "id": "DildoAny", "labelZh": "任意假阳具（仅 itemconditions）", "supportsDrop": false, "supportsItemCondition": true }
+  ],
+  "inventoryItems": [
+    { "id": "Water", "labelZh": "水" },
+    { "id": "Dildo", "labelZh": "假阳具" },
+    { "id": "VibeRemocon", "labelZh": "震动器开关" },
+    { "id": "HandcuffKey", "labelZh": "手铐钥匙" },
+    { "id": "InvisiblePotion", "labelZh": "隐身药水" },
+    { "id": "InvisibleInversePotion", "labelZh": "解除隐身药水" },
+    { "id": "InvisiblePotionReusable", "labelZh": "隐身药水（无限）" },
+    { "id": "FutanariPotion", "labelZh": "扶他药" },
+    { "id": "FutanariInversePotion", "labelZh": "解除扶他药" },
+    { "id": "BodyPaint", "labelZh": "身体彩绘套装" },
+    { "id": "BodyPaintReusable", "labelZh": "身体彩绘套装（无限）" },
+    { "id": "BodyPaintWasher", "labelZh": "身体彩绘清洁套件" },
+    { "id": "DroneController", "labelZh": "无人机遥控器" }
+  ],
+  "skills": [
+    { "id": "NpcDirect", "labelZh": "NPC 方向显示", "playerToggleable": true },
+    { "id": "AutoSlow", "labelZh": "自动慢动作", "playerToggleable": true },
+    { "id": "AutoBaretaSlow", "labelZh": "被发现自动慢动作（啊，我完了）", "playerToggleable": true },
+    { "id": "Slow", "labelZh": "慢动作", "playerToggleable": true },
+    { "id": "AutoAddMoisture", "labelZh": "尿频", "playerToggleable": true },
+    { "id": "Perspective", "labelZh": "透视（无视眼罩黑屏）", "playerToggleable": true },
+    { "id": "DisableHideCostume", "labelZh": "随处都穿私服", "playerToggleable": true },
+    { "id": "NoReinforceEffect", "labelZh": "装备与强化效果无效", "playerToggleable": true },
+    { "id": "CantDash", "labelZh": "行走者（露出禁止冲刺）", "playerToggleable": true },
+    { "id": "ContinueMission", "labelZh": "任务中断不可", "playerToggleable": true },
+    { "id": "FixFps", "labelZh": "第一人称视角锁定", "playerToggleable": true },
+    { "id": "FixTps", "labelZh": "固定第三人称视角", "playerToggleable": true },
+    { "id": "HideStrangeUi", "labelZh": "硬核模式（隐藏疑心槽）", "playerToggleable": true },
+    { "id": "TimeStop", "labelZh": "时间停止", "playerToggleable": true },
+    { "id": "Exhibitionism", "labelZh": "想被看见（免 GameOver）", "playerToggleable": true },
+    { "id": "Sex", "labelZh": "诱惑（可性交免 GameOver）", "playerToggleable": true }
+  ]
+}

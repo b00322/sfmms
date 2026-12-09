@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "2.0.0",
+  "source": "SFM_custom_mission_v2/documentation.html + GAME_CONSTANTS_REFERENCE.md + CustomMissions2/NPC_types/main.code",
+  "nodeTypes": [
+    {
+      "id": "objective",
+      "labelZh": "区域目标 / 计时挑战",
+      "labelEn": "Objective / Hold Challenge",
+      "category": "玩法目标",
+      "color": "#55cfc3",
+      "timingBadge": "圈外引导 → 圈内持续计时",
+      "helpZh": "引导玩家前往目标区域并满足条件（可选持续读秒进度条与违例处理）。"
+    },
+    {
+      "id": "chat",
+      "labelZh": "手机短信与选项分支",
+      "labelEn": "MessengerChat",
+      "category": "剧情对话",
+      "color": "#78adf5",
+      "timingBadge": "可选阻塞等待回复 / 非阻塞",
+      "helpZh": "向玩家手机发送多条短信消息，可配置多个回复按钮引出不同剧情分支。"
+    },
+    {
+      "id": "npc",
+      "labelZh": "NPC 生成、带路与演出",
+      "labelEn": "CreateNPC / Waypoints",
+      "category": "角色与演出",
+      "color": "#eab66b",
+      "timingBadge": "自动换算四元数朝向与路点补偿",
+      "helpZh": "生成自定义外观 NPC、安排带路路点序列、播放 NPC 专用动作或安全移除 NPC。"
+    },
+    {
+      "id": "interact",
+      "labelZh": "按 F 互动点",
+      "labelEn": "CreateInteractArea",
+      "category": "玩法目标",
+      "color": "#6fd69b",
+      "timingBadge": "靠近按 F 触发（不适用于持续趴下）",
+      "helpZh": "在指定三维位置生成可按 F 交互的提示圈，支持单次确认或多选项菜单分支。"
+    },
+    {
+      "id": "subtitle",
+      "labelZh": "字幕队列与黑屏转场",
+      "labelEn": "CreateText / ShowBlackscreen",
+      "category": "剧情对话",
+      "color": "#b59bf3",
+      "timingBadge": "按排队总时长自动等待衔接",
+      "helpZh": "按顺序播放多行带说话人前缀的字幕，并可叠加黑屏淡入淡出转场。"
+    },
+    {
+      "id": "orgasmEdge",
+      "labelZh": "高潮上升沿监听",
+      "labelEn": "Orgasm Edge Listener",
+      "category": "事件监听",
+      "color": "#ee92b4",
+      "timingBadge": "上升沿去重计数，完成后自动解除",
+      "helpZh": "精确监听玩家达到高潮的次数（内置上升沿去重，绝不每帧重复计次）。"
+    },
+    {
+      "id": "stageWarp",
+      "labelZh": "跨地图切换与安全落位",
+      "labelEn": "SetStage + Cross-Frame Warp",
+      "category": "空间传送",
+      "color": "#64b5f6",
+      "timingBadge": "跨帧确认地图后再落位锁点",
+      "helpZh": "安全切换目标地图并等待地图切换完成后再写入玩家坐标与朝向，避免落点被原生传送覆盖。"
+    },
+    {
+      "id": "actionStep",
+      "labelZh": "意图快捷动作",
+      "labelEn": "Intent Actions",
+      "category": "状态与演出",
+      "color": "#f3a86b",
+      "timingBadge": "瞬时执行并可接延时过渡",
+      "helpZh": "一键执行外套开关、套装换装、玩具/手铐、RP 奖励、原生音效与变量赋值。"
+    },
+    {
+      "id": "rawCode",
+      "labelZh": "自定义 .code 逃生舱",
+      "labelEn": "Raw V2 .code Escape Hatch",
+      "category": "高级扩展",
+      "color": "#9aa8b8",
+      "timingBadge": "原样嵌入状态标签并接入体检",
+      "helpZh": "面向高级创作者直接编写原生 V2 脚本片段，仍受实时静态体检保护。"
+    }
+  ],
+  "metaLocales": [
+    { "id": "Sc", "labelZh": "简体中文 (Sc)" },
+    { "id": "Tc", "labelZh": "繁体中文 (Tc)" },
+    { "id": "Ja", "labelZh": "日文 (Ja)" },
+    { "id": "En", "labelZh": "英文 (En)" },
+    { "id": "Ko", "labelZh": "韩文 (Ko)" }
+  ],
+  "npcAvatarTypes": [
+    { "id": "NewFemale", "labelZh": "现代女性路人", "bodyCount": 11, "hairCount": 10, "faceCount": 11 },
+    { "id": "NewMale", "labelZh": "现代男性路人", "bodyCount": 5, "hairCount": 6, "faceCount": 5 },
+    { "id": "PreviousFemale", "labelZh": "旧版女性路人", "bodyCount": 15, "hairCount": 7, "faceCount": 1 },
+    { "id": "PreviousMale", "labelZh": "旧版男性路人", "bodyCount": 12, "hairCount": 5, "faceCount": 1 },
+    { "id": "NewOba", "labelZh": "中年女性路人", "bodyCount": 2, "hairCount": 1, "faceCount": 1 },
+    { "id": "NewOji", "labelZh": "中年男性路人", "bodyCount": 3, "hairCount": 1, "faceCount": 1 }
+  ],
+  "npcActions": [
+    { "id": "NoAction", "labelZh": "取消/恢复站立", "sustained": false },
+    { "id": "HandOver", "labelZh": "递交/递出物品", "sustained": false },
+    { "id": "BuyMachine", "labelZh": "操作自动售货机", "sustained": false },
+    { "id": "ConbiniCrouch", "labelZh": "蹲下（需配站起）", "sustained": true },
+    { "id": "ConbiniStand", "labelZh": "从蹲下站起", "sustained": false },
+    { "id": "ConbiniRegiScan", "labelZh": "收银扫码", "sustained": true },
+    { "id": "ConbiniTakeGoods", "labelZh": "取货/接取物品", "sustained": false },
+    { "id": "FoundStranger", "labelZh": "目击/发现陌生人", "sustained": true },
+    { "id": "HandWash", "labelZh": "洗手", "sustained": true },
+    { "id": "Worry", "labelZh": "担心/不安张望", "sustained": true },
+    { "id": "MalePeeing", "labelZh": "男性排尿", "sustained": true }
+  ],
+  "coatStates": [
+    { "id": "CloseA", "labelZh": "拉好前襟（合拢）", "helpZh": "外套前摆完全闭合状态。" },
+    { "id": "OpenA1", "labelZh": "微敞前襟（半开）", "helpZh": "外套前摆轻度敞开。" },
+    { "id": "OpenA2", "labelZh": "大敞前襟（全开）", "helpZh": "外套前摆完全敞开露出正面。" },
+    { "id": "CloseB", "labelZh": "合拢后摆", "helpZh": "外套后摆闭合状态。" },
+    { "id": "OpenB1", "labelZh": "掀起后摆（露臀）", "helpZh": "注意：V2 API 值为 OpenB1，不可写成 OpenB。" }
+  ],
+  "soundEffects": [
+    { "id": "UiDecide", "labelZh": "界面确认提示音", "corpusUses": 66, "reliability": "verified" },
+    { "id": "UICompleteMission", "labelZh": "任务完成提示音", "corpusUses": 41, "reliability": "verified" },
+    { "id": "OpenDoor", "labelZh": "开门声", "corpusUses": 18, "reliability": "verified" },
+    { "id": "UiCancel", "labelZh": "界面取消音", "corpusUses": 16, "reliability": "verified" },
+    { "id": "AttachHandcuffs", "labelZh": "戴上手铐上锁声", "corpusUses": 8, "reliability": "verified" },
+    { "id": "Pinpon", "labelZh": "门铃叮咚声", "corpusUses": 5, "reliability": "corpus" },
+    { "id": "Drone", "labelZh": "无人机嗡鸣声", "corpusUses": 5, "reliability": "corpus" },
+    { "id": "Buy", "labelZh": "购买结算音", "corpusUses": 5, "reliability": "corpus" },
+    { "id": "Equip", "labelZh": "穿戴装备音", "corpusUses": 4, "reliability": "corpus" },
+    { "id": "RankUp", "labelZh": "等级提升音", "corpusUses": 4, "reliability": "corpus" },
+    { "id": "CloseDoor", "labelZh": "关门声", "corpusUses": 3, "reliability": "corpus" },
+    { "id": "PantsDetach", "labelZh": "脱内裤声", "corpusUses": 3, "reliability": "corpus" },
+    { "id": "TimeStop", "labelZh": "时间停止音效", "corpusUses": 3, "reliability": "corpus" },
+    { "id": "Syasei", "labelZh": "高潮/射精音效", "corpusUses": 3, "reliability": "corpus" },
+    { "id": "ClothesDrop", "labelZh": "衣物掉落声", "corpusUses": 1, "reliability": "corpus" },
+    { "id": "ClothesSound", "labelZh": "衣物摩擦声", "corpusUses": 1, "reliability": "corpus" },
+    { "id": "BraDetach", "labelZh": "解开内衣声", "corpusUses": 1, "reliability": "corpus" },
+    { "id": "Breath2", "labelZh": "喘息声", "corpusUses": 1, "reliability": "corpus" },
+    { "id": "MansionPostReceiveOpen", "labelZh": "信箱打开声", "corpusUses": 1, "reliability": "corpus" },
+    { "id": "ToiletHandWash", "labelZh": "洗手水流声", "corpusUses": 1, "reliability": "corpus" },
+    { "id": "MentalAlert", "labelZh": "精神警戒提示音", "corpusUses": 1, "reliability": "corpus" },
+    { "id": "CommonEquip", "labelZh": "通用穿戴音", "corpusUses": 1, "reliability": "corpus" }
+  ],
+  "v2Actions": [
+    {
+      "type": "setCoatState",
+      "category": "穿着与外观",
+      "labelZh": "调整外套开合状态",
+      "apiName": "SetCoatState",
+      "helpZh": "直接切换外套前襟/后摆开合，使用经过实机核验的 5 项枚举。"
+    },
+    {
+      "type": "equipOutfitPreset",
+      "category": "穿着与外观",
+      "labelZh": "一键换装（工程套装）",
+      "apiName": "EquipCosplay (Preset)",
+      "helpZh": "展开所选自定义换装套装并依次装备所有服装部件。"
+    },
+    {
+      "type": "equipCosplay",
+      "category": "穿着与外观",
+      "labelZh": "穿戴指定服装部件",
+      "apiName": "EquipCosplay",
+      "helpZh": "穿戴一个或多个服装部件（编译时自动输出游戏完整原名）。"
+    },
+    {
+      "type": "unequipCosplay",
+      "category": "穿着与外观",
+      "labelZh": "脱下指定服装部件",
+      "apiName": "UnequipCosplay",
+      "helpZh": "脱下指定服装部件。"
+    },
+    {
+      "type": "unequipAllCosplay",
+      "category": "穿着与外观",
+      "labelZh": "清空全部服装",
+      "apiName": "UnequipAllCosplay",
+      "helpZh": "一键卸下当前穿戴的所有 Cosplay 服装部件。"
+    },
+    {
+      "type": "equipAdultToy",
+      "category": "道具与拘束",
+      "labelZh": "佩戴成人玩具",
+      "apiName": "EquipAdultToy",
+      "helpZh": "为玩家穿戴指定成人玩具。"
+    },
+    {
+      "type": "unequipAdultToy",
+      "category": "道具与拘束",
+      "labelZh": "取下成人玩具",
+      "apiName": "UnequipAdultToy",
+      "helpZh": "取下指定成人玩具。"
+    },
+    {
+      "type": "setVibrator",
+      "category": "道具与拘束",
+      "labelZh": "开关/调节震动强度",
+      "apiName": "SetVibrator",
+      "helpZh": "调整跳蛋/震动器具的档位（0 为关闭）。"
+    },
+    {
+      "type": "setHandcuffs",
+      "category": "道具与拘束",
+      "labelZh": "锁定 / 解锁手铐",
+      "apiName": "LockHandcuffs / UnlockHandcuffs",
+      "helpZh": "一键锁定或解锁玩家手铐状态。"
+    },
+    {
+      "type": "addRp",
+      "category": "奖励与反馈",
+      "labelZh": "发放固定 RP 报酬",
+      "apiName": "AddCurrentRP",
+      "helpZh": "直接向玩家到账固定数值 RP（不与按秒收益混用）。"
+    },
+    {
+      "type": "playSound",
+      "category": "奖励与反馈",
+      "labelZh": "播放原生音效",
+      "apiName": "PlaySoundEffect",
+      "helpZh": "播放游戏内置音效，优先选用已核验高可靠音效。"
+    },
+    {
+      "type": "setPlayerAction",
+      "category": "角色演出",
+      "labelZh": "播放玩家剧情动作",
+      "apiName": "SetAction",
+      "helpZh": "仅用于演出表现（如拿取/接取），不替代原生玩家主动判定。"
+    },
+    {
+      "type": "setCanGameOver",
+      "category": "状态守卫",
+      "labelZh": "允许 / 暂停被抓失败",
+      "apiName": "CanGameOver",
+      "helpZh": "控制演出期间是否允许游戏结束；任务收尾会自动恢复为允许。"
+    },
+    {
+      "type": "setSkipStrangeness",
+      "category": "状态守卫",
+      "labelZh": "开启 / 关闭路人忽略警戒",
+      "apiName": "SkipStrangeness",
+      "helpZh": "切换路人是否跳过对玩家的可疑度累积。"
+    },
+    {
+      "type": "setStageDaytime",
+      "category": "环境切换",
+      "labelZh": "切换昼夜时间",
+      "apiName": "SetStage(daytime=...)",
+      "helpZh": "在不更换地图的情况下切换白天或夜晚。"
+    },
+    {
+      "type": "setVariable",
+      "category": "状态与变量",
+      "labelZh": "设置任务变量",
+      "apiName": "var / _save.var =",
+      "helpZh": "修改工程中定义的会话变量或持久存档变量（_save）。"
+    },
+    {
+      "type": "dropItem",
+      "category": "物品操作",
+      "labelZh": "在指定位置放置物品",
+      "apiName": "DropItem",
+      "helpZh": "在指定地图和坐标生成可拾取物品（已禁用报错项 Water）。"
+    },
+    {
+      "type": "collectItem",
+      "category": "物品操作",
+      "labelZh": "令玩家获得/收集物品",
+      "apiName": "CollectItem",
+      "helpZh": "将指定物品发放到玩家背包或移除地面物品。"
+    }
+  ]
+}

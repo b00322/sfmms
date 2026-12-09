@@ -1,0 +1,399 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "id": "proj-vanilla-sample-001",
+    "name": "官方示例：购物中心与公园双图巡游",
+    "author": "SFM Mission Studio",
+    "description": "100% 纯原版地图官方示例：覆盖购物中心(1F/2F/3F)与公园双图、双轨道联动、球体/圆柱/多Area Zone、圈外/圈内双提示、子条件复用、自定义换装套装、切图传送与节点编组。",
+    "mode": "v1",
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z",
+    "exportConfig": {
+      "targetSubdir": "OfficialVanillaSample",
+      "bundleAsMultiFile": true,
+      "defaultGameDir": null
+    }
+  },
+  "worldRegistry": {
+    "maps": [
+      {
+        "id": "ShoppingMall",
+        "displayName": "购物中心 (ShoppingMall)",
+        "stageType": "ShoppingMall",
+        "sourceType": "official",
+        "sceneName": "Mall",
+        "customBundlePath": null
+      },
+      {
+        "id": "Park",
+        "displayName": "公园 (Park)",
+        "stageType": "Park",
+        "sourceType": "official",
+        "sceneName": "MyPark",
+        "customBundlePath": null
+      }
+    ]
+  },
+  "spatialCatalog": {
+    "zones": [
+      {
+        "id": "mall_1f_entry",
+        "label": "购物中心 1F 入口",
+        "areas": [
+          {
+            "type": "sphere",
+            "stage": "ShoppingMall",
+            "x": 19.35,
+            "y": -8.53,
+            "z": 14.48,
+            "r": 2.5
+          }
+        ]
+      },
+      {
+        "id": "mall_2f_escalator",
+        "label": "购物中心 2F 扶梯长椅区",
+        "areas": [
+          {
+            "type": "cylinder",
+            "stage": "ShoppingMall",
+            "x": 2.42,
+            "y": -3.15,
+            "z": 16.29,
+            "r": 2.2,
+            "h": 2.4
+          }
+        ]
+      },
+      {
+        "id": "mall_3f_bridge",
+        "label": "购物中心 3F 连桥通道",
+        "areas": [
+          {
+            "type": "cylinder",
+            "stage": "ShoppingMall",
+            "x": 49.75,
+            "y": 2.25,
+            "z": -41.14,
+            "r": 2.2,
+            "h": 2.4
+          }
+        ]
+      },
+      {
+        "id": "park_spots",
+        "label": "公园打卡点（喷泉或凉亭任选）",
+        "areas": [
+          {
+            "type": "sphere",
+            "stage": "Park",
+            "x": 68.07,
+            "y": 50.05,
+            "z": 37.49,
+            "r": 2.8
+          },
+          {
+            "type": "cylinder",
+            "stage": "Park",
+            "x": 35.3,
+            "y": 50.07,
+            "z": 41.8,
+            "r": 2.5,
+            "h": 2.6
+          }
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "lm_mall_1f_entry",
+        "name": "购物中心 1F 入口",
+        "stage": "ShoppingMall",
+        "position": {
+          "x": 19.35,
+          "y": -8.53,
+          "z": 14.48
+        },
+        "yaw": 0
+      },
+      {
+        "id": "lm_park_south_entry",
+        "name": "公园南入口",
+        "stage": "Park",
+        "position": {
+          "x": 68,
+          "y": 50.01,
+          "z": 24.14
+        },
+        "yaw": 0
+      }
+    ]
+  },
+  "outfitPresets": [
+    {
+      "id": "preset_custom_night_maid",
+      "name": "轻装女仆巡游",
+      "category": "custom",
+      "unequipAllFirst": true,
+      "parts": [
+        "m_cosplay_maid_onepiece",
+        "m_cosplay_maid_apron",
+        "m_cosplay_maid_choker",
+        "m_cosplay_maid_stocking",
+        "m_cosplay_maid_shoes"
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track_main",
+      "fileName": "01_main.json",
+      "title": "原版双图巡游主线",
+      "enabled": true,
+      "listMission": true,
+      "addTitleInList": true,
+      "addTitleInPanel": true,
+      "zoneIdsFilter": null,
+      "subconditions": [
+        {
+          "id": "sc_front_expose",
+          "condition": "[Exposed_Front,!Exposed_All]"
+        }
+      ],
+      "checkpoints": [
+        {
+          "uid": "cp-vanilla-1",
+          "id": "cp_mall_start",
+          "label": "1F 入口换装启程",
+          "zoneId": "mall_1f_entry",
+          "activate": "mall_watch",
+          "position2d": {
+            "x": 80,
+            "y": 120
+          },
+          "travelCondition": {
+            "description": "前往购物中心 1F 车站侧出入口光圈"
+          },
+          "condition": {
+            "description": "在 1F 入口前侧暴露保持 4 秒，完成后自动换上自定义女仆套装",
+            "condition": "SubCondition_sc_front_expose",
+            "duration": 4,
+            "rp": 100,
+            "onComplete": [
+              {
+                "type": "unequipAllCosplay",
+                "params": {},
+                "presetId": "preset_custom_night_maid"
+              },
+              {
+                "type": "equipCosplay",
+                "params": {
+                  "parts": [
+                    "m_cosplay_maid_onepiece",
+                    "m_cosplay_maid_apron",
+                    "m_cosplay_maid_choker",
+                    "m_cosplay_maid_stocking",
+                    "m_cosplay_maid_shoes"
+                  ]
+                },
+                "presetId": "preset_custom_night_maid"
+              }
+            ]
+          },
+          "nextCheckpoint": {
+            "selectorType": "SpecificId",
+            "id": "cp_mall_2f"
+          }
+        },
+        {
+          "uid": "cp-vanilla-2",
+          "id": "cp_mall_2f",
+          "label": "2F 扶梯长椅区",
+          "zoneId": "mall_2f_escalator",
+          "position2d": {
+            "x": 400,
+            "y": 120
+          },
+          "travelCondition": {
+            "description": "乘扶梯前往购物中心 2F 扶梯长椅区（圆柱防穿层区域）"
+          },
+          "condition": {
+            "description": "在 2F 扶梯长椅区保持前侧暴露 5 秒",
+            "condition": "SubCondition_sc_front_expose",
+            "duration": 5,
+            "rp": 150
+          },
+          "nextCheckpoint": {
+            "selectorType": "NextIndex"
+          }
+        },
+        {
+          "uid": "cp-vanilla-3",
+          "id": "cp_mall_3f_warp",
+          "label": "3F 连桥切图传送",
+          "zoneId": "mall_3f_bridge",
+          "deactivate": "mall_watch",
+          "position2d": {
+            "x": 720,
+            "y": 120
+          },
+          "travelCondition": {
+            "description": "前往购物中心 3F 连桥通道圆柱光圈"
+          },
+          "condition": {
+            "description": "在 3F 连桥停留 3 秒，完成后自动切换至公园并传送至南入口",
+            "condition": "SubCondition_sc_front_expose",
+            "duration": 3,
+            "rp": 180,
+            "onComplete": [
+              {
+                "type": "setStage",
+                "params": {
+                  "stage": "Park",
+                  "daytime": true
+                }
+              },
+              {
+                "type": "setPlayerPosition",
+                "params": {
+                  "stage": "Park",
+                  "x": 68,
+                  "y": 50.01,
+                  "z": 24.14,
+                  "rx": 0,
+                  "ry": 0,
+                  "rz": 0,
+                  "rw": 1
+                }
+              }
+            ]
+          },
+          "nextCheckpoint": {
+            "selectorType": "SpecificId",
+            "id": "cp_park_finish"
+          }
+        },
+        {
+          "uid": "cp-vanilla-4",
+          "id": "cp_park_finish",
+          "label": "公园多点任选终点",
+          "zoneId": "park_spots",
+          "position2d": {
+            "x": 1080,
+            "y": 120
+          },
+          "travelCondition": {
+            "description": "前往公园喷泉广场或西南侧凉亭（两个触发圈任选其一）"
+          },
+          "condition": {
+            "description": "到达任一打卡点后保持全裸 4 秒即可通关并换装收尾",
+            "condition": "Naked",
+            "duration": 4,
+            "rp": 260,
+            "onComplete": [
+              {
+                "type": "unequipAllCosplay",
+                "params": {},
+                "presetId": "preset_school_hoodie"
+              },
+              {
+                "type": "equipCosplay",
+                "params": {
+                  "parts": [
+                    "m_cosplay_school_hoodie_bag",
+                    "m_cosplay_school_hoodie_hoodie",
+                    "m_cosplay_school_hoodie_necktie",
+                    "m_cosplay_school_hoodie_ribbon",
+                    "m_cosplay_school_hoodie_shirt",
+                    "m_cosplay_school_hoodie_shoes",
+                    "m_cosplay_school_hoodie_skirt",
+                    "m_cosplay_school_hoodie_socks"
+                  ]
+                },
+                "presetId": "preset_school_hoodie"
+              }
+            ]
+          },
+          "nextCheckpoint": {
+            "selectorType": "NextIndex"
+          }
+        }
+      ],
+      "extensions": {
+        "__studioGroups": [
+          {
+            "id": "group_1",
+            "title": "阶段一：购物中心 1F→3F",
+            "color": "#55cfc3",
+            "memberUids": [
+              "cp-vanilla-1",
+              "cp-vanilla-2",
+              "cp-vanilla-3"
+            ],
+            "x": 56,
+            "y": 58,
+            "width": 944,
+            "height": 244
+          },
+          {
+            "id": "group_2",
+            "title": "阶段二：公园多点终点",
+            "color": "#eab66b",
+            "memberUids": [
+              "cp-vanilla-4"
+            ],
+            "x": 1056,
+            "y": 58,
+            "width": 304,
+            "height": 244
+          }
+        ]
+      }
+    },
+    {
+      "id": "track_trap",
+      "fileName": "02_trap_layer.json",
+      "title": "伴生隐形监视层",
+      "enabled": true,
+      "listMission": false,
+      "addTitleInList": false,
+      "addTitleInPanel": false,
+      "zoneIdsFilter": [
+        "mall_1f_entry",
+        "mall_2f_escalator",
+        "mall_3f_bridge"
+      ],
+      "subconditions": [],
+      "checkpoints": [
+        {
+          "uid": "cp-vanilla-trap-1",
+          "id": "cp_mall_watch",
+          "label": "购物中心奔跑监视",
+          "zoneId": "mall_2f_escalator",
+          "category": "mall_watch",
+          "position2d": {
+            "x": 100,
+            "y": 120
+          },
+          "condition": {
+            "condition": "Dashing",
+            "duration": 1,
+            "hidePanel": true,
+            "hideProgress": true,
+            "onComplete": [
+              {
+                "type": "setVibrator",
+                "params": {
+                  "level": "High"
+                }
+              }
+            ]
+          },
+          "travelCondition": null,
+          "nextCheckpoint": null
+        }
+      ]
+    }
+  ],
+  "v2Extensions": {}
+}

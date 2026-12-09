@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "SFM_custom_mission.dll metadata + 324 V1 corpus + GAME_CONSTANTS_REFERENCE.md",
+  "syntax": {
+    "andGroup": { "open": "[", "close": "]", "separator": ",", "labelZh": "全部满足（AND）" },
+    "orGroup": { "open": "(", "close": ")", "separator": ",", "labelZh": "任一满足（OR）" },
+    "notPrefix": { "token": "!", "labelZh": "取反（NOT）" },
+    "comparisonOperators": ["==", "!=", ">", ">=", "<", "<="]
+  },
+  "areaTypes": [
+    {
+      "id": "sphere",
+      "labelZh": "球形区域",
+      "compatibility": "core",
+      "requiredFields": ["stage", "x", "y", "z", "r"],
+      "optionalFields": ["outlinehidden", "compasshidden"]
+    },
+    {
+      "id": "cylinder",
+      "labelZh": "圆柱区域",
+      "compatibility": "core",
+      "requiredFields": ["stage", "x", "y", "z", "r", "h"],
+      "optionalFields": ["outlinehidden", "compasshidden"]
+    },
+    {
+      "id": "cuboid",
+      "labelZh": "长方体区域（两点+宽高）",
+      "compatibility": "core",
+      "requiredFields": ["stage", "x1", "y1", "z1", "x2", "y2", "z2", "w", "h"],
+      "optionalFields": ["outlinehidden", "compasshidden"]
+    },
+    {
+      "id": "stage",
+      "labelZh": "整张地图区域（社区扩展）",
+      "compatibility": "extended",
+      "requiredFields": ["stage"],
+      "optionalFields": []
+    }
+  ],
+  "selectorTypes": [
+    { "id": "NextIndex", "labelZh": "顺序下一个节点", "requiredFields": [] },
+    { "id": "SpecificId", "labelZh": "跳转到指定 ID", "requiredFields": ["id"] },
+    { "id": "RandomId", "labelZh": "随机跳转到候选 ID 之一", "requiredFields": ["ids"] }
+  ],
+  "exposedParts": [
+    { "id": "None", "labelZh": "未暴露" },
+    { "id": "Front", "labelZh": "前侧暴露" },
+    { "id": "Upper", "labelZh": "上半身暴露" },
+    { "id": "HipCrouch", "labelZh": "蹲/趴姿后方暴露" },
+    { "id": "Hip", "labelZh": "后侧/臀部暴露" },
+    { "id": "All", "labelZh": "全身暴露" }
+  ],
+  "booleanTokens": [
+    { "id": "Naked", "labelZh": "未穿外套（全脱外套）", "group": "coat", "v2Alias": "CoatDropped" },
+    { "id": "FrontClosed", "labelZh": "外套前襟闭合", "group": "coat", "v2Alias": "CoatFrontClosed" },
+    { "id": "FrontOpen1", "labelZh": "外套前襟半开", "group": "coat", "v2Alias": "CoatFrontOpen1" },
+    { "id": "FrontOpen2", "labelZh": "外套前襟全开", "group": "coat", "v2Alias": "CoatFrontOpen2" },
+    { "id": "BackClosed", "labelZh": "外套后摆闭合", "group": "coat", "v2Alias": "CoatBackClosed" },
+    { "id": "BackOpen", "labelZh": "外套后摆掀起", "group": "coat", "v2Alias": "CoatBackOpen" },
+    { "id": "Blindfolded", "labelZh": "蒙眼状态", "group": "restraint" },
+    { "id": "NoHandcuffs", "labelZh": "未戴手铐", "group": "restraint" },
+    { "id": "HandcuffsBack", "labelZh": "背后上铐", "group": "restraint" },
+    { "id": "HandcuffsObject", "labelZh": "固定在物体上铐", "group": "restraint" },
+    { "id": "NormalHandcuffs", "labelZh": "普通手铐", "group": "restraint" },
+    { "id": "KeyedHandcuffs", "labelZh": "钥匙手铐", "group": "restraint" },
+    { "id": "TimedHandcuffs", "labelZh": "定时手铐", "group": "restraint" },
+    { "id": "Moving", "labelZh": "正在移动", "group": "posture" },
+    { "id": "Dashing", "labelZh": "正在冲刺", "group": "posture" },
+    { "id": "Crouching", "labelZh": "趴下/低姿（Crouching）", "group": "posture" },
+    { "id": "Sitting", "labelZh": "坐下状态", "group": "posture" },
+    { "id": "Peeing", "labelZh": "正在排尿", "group": "body" },
+    { "id": "Orgasm", "labelZh": "正在高潮", "group": "body" },
+    { "id": "Futanari", "labelZh": "扶他状态", "group": "body" },
+    { "id": "Invisible", "labelZh": "隐身药水生效中", "group": "body" },
+    { "id": "Bodypaint", "labelZh": "身体彩绘生效中", "group": "body" },
+    { "id": "InLight", "labelZh": "处于光照下", "group": "environment" },
+    { "id": "InOpenToilet", "labelZh": "在敞开隔间厕所内", "group": "environment" },
+    { "id": "IsDayTime", "labelZh": "当前为白天", "group": "environment" },
+    { "id": "NPCArea", "labelZh": "处于 NPC 活动路线区", "group": "npc" },
+    { "id": "NearNPC", "labelZh": "靠近 NPC", "group": "npc" },
+    { "id": "Watched", "labelZh": "正被 NPC 注视", "group": "npc" },
+    { "id": "ShowingOff", "labelZh": "正在向 NPC 展示/炫耀", "group": "npc" },
+    { "id": "FPCamera", "labelZh": "第一人称视角", "group": "camera" },
+    { "id": "VibrationOff", "labelZh": "跳蛋/震动关闭", "group": "toy" },
+    { "id": "VibrationLow", "labelZh": "跳蛋/震动低档", "group": "toy" },
+    { "id": "VibrationHigh", "labelZh": "跳蛋/震动高档", "group": "toy" },
+    { "id": "VibrationRandom", "labelZh": "跳蛋/震动随机档", "group": "toy" },
+    { "id": "PistonOff", "labelZh": "活塞关闭", "group": "toy" },
+    { "id": "PistonLow", "labelZh": "活塞低档", "group": "toy" },
+    { "id": "PistonMedium", "labelZh": "活塞中档", "group": "toy" },
+    { "id": "PistonHigh", "labelZh": "活塞高档", "group": "toy" },
+    { "id": "PistonRandom", "labelZh": "活塞随机档", "group": "toy" }
+  ],
+  "numericTokens": [
+    { "id": "Ecstasy", "labelZh": "快感值（0~1）", "min": 0, "max": 1, "step": 0.05 },
+    { "id": "Moisture", "labelZh": "尿意值（0~1）", "min": 0, "max": 1, "step": 0.05 },
+    { "id": "Detection", "labelZh": "当前疑心度（0~1）", "min": 0, "max": 1, "step": 0.05 },
+    { "id": "BaseDetection", "labelZh": "基础暴露度", "min": 0, "max": 1, "step": 0.05 },
+    { "id": "Rank", "labelZh": "已解锁地图等级", "min": 0, "max": 10, "step": 1 },
+    { "id": "HeartRate", "labelZh": "心率", "min": 50, "max": 220, "step": 5 }
+  ],
+  "prefixFamilies": [
+    { "prefix": "Action_", "labelZh": "正在执行动作", "valueSource": "actions.playerActions", "supportsComparison": false },
+    { "prefix": "Exposed_", "labelZh": "身体暴露部位", "valueSource": "conditions.exposedParts", "supportsComparison": false },
+    { "prefix": "AdultToy_", "labelZh": "已装备成人玩具", "valueSource": "items_and_toys.adultToys", "supportsComparison": false },
+    { "prefix": "OwnsAdultToy_", "labelZh": "背包拥有成人玩具", "valueSource": "items_and_toys.adultToys", "supportsComparison": false },
+    { "prefix": "Cosplay_", "labelZh": "已穿戴服装部件", "valueSource": "cosplay.parts", "supportsComparison": false },
+    { "prefix": "OwnsCosplay_", "labelZh": "背包拥有服装部件", "valueSource": "cosplay.parts", "supportsComparison": false },
+    { "prefix": "Item_", "labelZh": "持有物品（可数值比较数量）", "valueSource": "items_and_toys.inventoryItems", "supportsComparison": true },
+    { "prefix": "Skill_", "labelZh": "已激活技能", "valueSource": "items_and_toys.skills", "supportsComparison": false },
+    { "prefix": "SubCondition_", "labelZh": "引用复用子条件", "valueSource": "track.subconditions", "supportsComparison": false },
+    { "prefix": "MissionCompleted_", "labelZh": "历史完成原生任务 ID", "valueSource": "freeTextInt", "supportsComparison": true },
+    { "prefix": "MissionCurrCompleted_", "labelZh": "本次外出完成任务 ID", "valueSource": "freeTextInt", "supportsComparison": true },
+    { "prefix": "DroneMissionCompleted_", "labelZh": "完成无人机任务 ID", "valueSource": "freeTextInt", "supportsComparison": true }
+  ]
+}

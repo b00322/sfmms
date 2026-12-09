@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "id": "proj-sample-001",
+    "name": "示例：购物中心多轨道联调",
+    "author": "SFM Mission Studio",
+    "description": "M0 黄金夹具样例，覆盖多轨道、共享 Zone、球形/圆柱/长方体区域、套装换装与条件分支。",
+    "mode": "v1",
+    "createdAt": "2026-12-07T08:00:00Z",
+    "updatedAt": "2026-12-07T08:00:00Z",
+    "exportConfig": {
+      "targetSubdir": "SampleMultiTrack",
+      "bundleAsMultiFile": true,
+      "defaultGameDir": null
+    }
+  },
+  "worldRegistry": {
+    "maps": [
+      {
+        "id": "ShoppingMall",
+        "displayName": "购物中心 (ShoppingMall)",
+        "stageType": "ShoppingMall",
+        "sourceType": "official",
+        "sceneName": "Mall",
+        "customBundlePath": null
+      },
+      {
+        "id": "library",
+        "displayName": "图书馆 (library)",
+        "stageType": "BarberShop",
+        "sourceType": "mod",
+        "sceneName": "Library_Stage",
+        "customBundlePath": null
+      }
+    ]
+  },
+  "spatialCatalog": {
+    "zones": [
+      {
+        "id": "mall_entry",
+        "label": "购物中心入口",
+        "color": "#38bdf8",
+        "notes": "主线起点",
+        "areas": [
+          {
+            "type": "sphere",
+            "stage": "ShoppingMall",
+            "x": 63.98,
+            "y": 2.31,
+            "z": -31.28,
+            "r": 2.5,
+            "outlineHidden": false,
+            "compassHidden": false
+          }
+        ]
+      },
+      {
+        "id": "library_lobby",
+        "label": "图书馆一楼大厅",
+        "color": "#a78bfa",
+        "notes": "Mod 地图共享区域",
+        "areas": [
+          {
+            "type": "cylinder",
+            "stage": "BarberShop",
+            "x": 2012.0,
+            "y": 0.1,
+            "z": 2001.8,
+            "r": 2.0,
+            "h": 2.5,
+            "outlineHidden": false,
+            "compassHidden": false
+          }
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "lm_lib_entry",
+        "name": "图书馆进入落点",
+        "stage": "BarberShop",
+        "position": { "x": 2012.0, "y": 0.1, "z": 2001.8 },
+        "yaw": 0,
+        "notes": "来自 map.json"
+      }
+    ]
+  },
+  "outfitPresets": [],
+  "tracks": [
+    {
+      "id": "track_main",
+      "fileName": "main.json",
+      "title": "示例主线",
+      "enabled": true,
+      "listMission": true,
+      "addTitleInList": true,
+      "addTitleInPanel": true,
+      "zoneIdsFilter": null,
+      "subconditions": [
+        {
+          "id": "sc_expose",
+          "condition": "[Exposed_Front,!Exposed_All]"
+        }
+      ],
+      "checkpoints": [
+        {
+          "uid": "cp-uid-1",
+          "id": "start",
+          "label": "起点换装",
+          "zoneId": "mall_entry",
+          "category": null,
+          "activate": "trap_layer",
+          "deactivate": null,
+          "rpCondition": null,
+          "missionCountCondition": null,
+          "comment": null,
+          "position2d": { "x": 100, "y": 120 },
+          "condition": {
+            "description": "前往入口并保持前侧暴露 5 秒",
+            "condition": "SubCondition_sc_expose",
+            "duration": 5,
+            "rp": 100,
+            "onComplete": [
+              {
+                "type": "equipCosplay",
+                "params": {
+                  "parts": ["m_cosplay_maid_onepiece", "m_cosplay_maid_apron"]
+                },
+                "presetId": "preset_maid"
+              }
+            ]
+          },
+          "travelCondition": null,
+          "nextCheckpoint": {
+            "selectorType": "SpecificId",
+            "id": "lib_check"
+          },
+          "v2": {}
+        },
+        {
+          "uid": "cp-uid-2",
+          "id": "lib_check",
+          "label": "图书馆巡检",
+          "zoneId": "library_lobby",
+          "category": null,
+          "activate": null,
+          "deactivate": "trap_layer",
+          "rpCondition": null,
+          "missionCountCondition": null,
+          "comment": null,
+          "position2d": { "x": 420, "y": 120 },
+          "condition": {
+            "description": "到达图书馆大厅完成挑战",
+            "condition": "Naked",
+            "duration": 3,
+            "rp": 200
+          },
+          "travelCondition": null,
+          "nextCheckpoint": {
+            "selectorType": "NextIndex"
+          },
+          "v2": {}
+        }
+      ]
+    },
+    {
+      "id": "track_trap",
+      "fileName": "trap_layer.json",
+      "title": "伴生陷阱层",
+      "enabled": true,
+      "listMission": false,
+      "addTitleInList": false,
+      "addTitleInPanel": false,
+      "zoneIdsFilter": ["mall_entry"],
+      "subconditions": [],
+      "checkpoints": [
+        {
+          "uid": "cp-uid-trap-1",
+          "id": "trap_init",
+          "label": "隐形触发器",
+          "zoneId": "mall_entry",
+          "category": "trap_layer",
+          "activate": null,
+          "deactivate": null,
+          "rpCondition": null,
+          "missionCountCondition": null,
+          "comment": null,
+          "position2d": { "x": 100, "y": 320 },
+          "condition": {
+            "condition": "Dashing",
+            "duration": 1,
+            "hidePanel": true,
+            "hideProgress": true,
+            "onComplete": [
+              {
+                "type": "setVibrator",
+                "params": { "level": "High" }
+              }
+            ]
+          },
+          "travelCondition": null,
+          "nextCheckpoint": null,
+          "v2": {}
+        }
+      ]
+    }
+  ],
+  "v2Extensions": {}
+}

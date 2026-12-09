@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sfm-mission-studio.local/schema/sidecar.scan.schema.json",
+  "title": "SFM Extractor Scan Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "extractorVersion",
+    "gameDir",
+    "unityVersion",
+    "maps",
+    "warnings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "extractorVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gameDir": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unityVersion": {
+      "type": ["string", "null"]
+    },
+    "maps": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/MapDescriptor" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "Vec3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "MapDescriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "displayName",
+        "stageType",
+        "sourceType",
+        "sceneName",
+        "sourcePath",
+        "mapJsonPath",
+        "thumbnailPath",
+        "entryPos",
+        "entryYaw",
+        "contentHash",
+        "warnings"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "stageType": { "type": "string", "minLength": 1 },
+        "sourceType": {
+          "type": "string",
+          "enum": ["official", "mod", "customBundle"]
+        },
+        "sceneName": { "type": "string", "minLength": 1 },
+        "sourcePath": { "type": "string", "minLength": 1 },
+        "mapJsonPath": { "type": ["string", "null"] },
+        "thumbnailPath": { "type": ["string", "null"] },
+        "entryPos": {
+          "anyOf": [
+            { "$ref": "#/$defs/Vec3" },
+            { "type": "null" }
+          ]
+        },
+        "entryYaw": { "type": ["number", "null"] },
+        "contentHash": { "type": "string", "minLength": 1 },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "M1 黄金代表图坐标精度红线夹具（4 张图 × 5 点 = 20 点，覆盖多层室内、室外地形与第三方 Mod 地图）。射线测试从 (x, y + rayStartOffsetY, z) 向下发射，要求命中 scene.glb 或 colliders.glb 地面网格且 |y_mesh - y| <= maxToleranceM。",
+  "defaultRayStartOffsetY": 1.2,
+  "defaultMaxToleranceM": 0.15,
+  "maps": [
+    {
+      "mapId": "ShoppingMall",
+      "stageType": "ShoppingMall",
+      "sourceType": "official",
+      "landmarks": [
+        {
+          "id": "mall_1f_exit_station",
+          "label": "购物中心 1F 车站侧出入口",
+          "x": 19.35,
+          "y": -8.53,
+          "z": 14.48,
+          "source": "坐标表分册/ShoppingMall.md (coords.code:300)"
+        },
+        {
+          "id": "mall_1f_vending",
+          "label": "购物中心 1F 自动售货机前",
+          "x": 20.11,
+          "y": -8.53,
+          "z": 4.44,
+          "source": "坐标表分册/ShoppingMall.md (SekiMission Mall DildoVending)"
+        },
+        {
+          "id": "mall_2f_escalator_bench",
+          "label": "购物中心 2F 入口扶梯长椅区",
+          "x": 2.42,
+          "y": -3.15,
+          "z": 16.29,
+          "source": "坐标表分册/ShoppingMall.md (TravelingTasks.code:114)"
+        },
+        {
+          "id": "mall_3f_library_exit",
+          "label": "购物中心 3F 图书馆返回落点",
+          "x": 63.985,
+          "y": 2.31,
+          "z": -31.275,
+          "source": "SFM_Library/Maps/library/map.json (exitX/Y/Z)"
+        },
+        {
+          "id": "mall_3f_bridge",
+          "label": "购物中心 3F 连桥通道",
+          "x": 49.75,
+          "y": 2.25,
+          "z": -41.14,
+          "source": "坐标表分册/ShoppingMall.md (Brat_93_3.json:10)"
+        }
+      ]
+    },
+    {
+      "mapId": "Park",
+      "stageType": "Park",
+      "sourceType": "official",
+      "landmarks": [
+        {
+          "id": "park_entry_south",
+          "label": "公园南侧主入口（往住宅区）",
+          "x": 68,
+          "y": 50.01,
+          "z": 24.14,
+          "source": "坐标表分册/Park.md (Trap_2 / coords.code:287)"
+        },
+        {
+          "id": "park_fountain",
+          "label": "公园南入口直道（喷泉马拉松起点）",
+          "x": 68.07,
+          "y": 50.05,
+          "z": 37.49,
+          "source": "坐标表分册/Park.md (ParkFountainMarathon.json:10)"
+        },
+        {
+          "id": "park_gazebo",
+          "label": "公园西南侧凉亭旁步道",
+          "x": 35.3,
+          "y": 50.07,
+          "z": 41.8,
+          "source": "坐标表分册/Park.md (AfterHoursFitting/main.code:451)"
+        },
+        {
+          "id": "park_maze_lower",
+          "label": "公园下层树篱迷宫区（Terrain 低台）",
+          "x": 113.38,
+          "y": 49,
+          "z": 42.49,
+          "source": "坐标表分册/Park.md (ManakaPlus/park.code:1434)"
+        },
+        {
+          "id": "park_upper_path",
+          "label": "公园中上部路口步道（Terrain 高台）",
+          "x": 64.03,
+          "y": 51,
+          "z": 61.81,
+          "source": "坐标表分册/Park.md (ManakaPlus/park.code:1408)"
+        }
+      ]
+    },
+    {
+      "mapId": "library",
+      "stageType": "BarberShop",
+      "sourceType": "mod",
+      "landmarks": [
+        {
+          "id": "lib_1f_entry",
+          "label": "图书馆 1F 入口大厅",
+          "x": 2012,
+          "y": 0,
+          "z": 2001.8,
+          "source": "SFM_Library/Maps/library/map.json + SFM_Library/map.json Entry (+2000)"
+        },
+        {
+          "id": "lib_1f_reading_north",
+          "label": "图书馆 1F 北侧阅览区",
+          "x": 2012,
+          "y": 0,
+          "z": 2013,
+          "source": "SFM_Library/map.json ReadingNorth (+2000)"
+        },
+        {
+          "id": "lib_1f_media_hub",
+          "label": "图书馆 1F 东侧多媒体区",
+          "x": 2029.5,
+          "y": 0,
+          "z": 2006,
+          "source": "SFM_Library/map.json MediaHub (+2000)"
+        },
+        {
+          "id": "lib_2f_m1_east",
+          "label": "图书馆 2F 夹层东侧通道",
+          "x": 2023,
+          "y": 3.2,
+          "z": 2013,
+          "source": "SFM_Library/map.json M1_East (+2000)"
+        },
+        {
+          "id": "lib_2f_bridge",
+          "label": "图书馆 2F 中央连桥",
+          "x": 2012,
+          "y": 3.2,
+          "z": 2005,
+          "source": "SFM_Library/map.json Bridge (+2000)"
+        }
+      ]
+    },
+    {
+      "mapId": "izakaya",
+      "stageType": "TokyoStreet",
+      "sourceType": "mod",
+      "landmarks": [
+        {
+          "id": "izakaya_1f_entry",
+          "label": "居酒屋 1F 入口落点",
+          "x": 1.2,
+          "y": 0,
+          "z": -5.23,
+          "source": "SfmPoC/Maps/izakaya/map.json (entryX/Y/Z)"
+        },
+        {
+          "id": "izakaya_1f_return",
+          "label": "居酒屋 1F 返回门点位",
+          "x": 0,
+          "y": 0.1,
+          "z": -7.15,
+          "source": "SfmPoC/Maps/izakaya/map.json (returnX/Y/Z)"
+        },
+        {
+          "id": "izakaya_1f_path5_mid",
+          "label": "居酒屋 1F Path5 主通道",
+          "x": -0.233,
+          "y": 0.1,
+          "z": 2.679,
+          "source": "IzakayaNavigationReview/analysis/navigation_audit.json (Path5 (11))"
+        },
+        {
+          "id": "izakaya_2f_path3_north",
+          "label": "居酒屋 2F Path3 北侧通道",
+          "x": -0.038,
+          "y": 3.2,
+          "z": 3.28,
+          "source": "IzakayaNavigationReview/analysis/navigation_audit.json (Path3 (4))"
+        },
+        {
+          "id": "izakaya_2f_path3_south",
+          "label": "居酒屋 2F Path3 南侧通道",
+          "x": 0.268,
+          "y": 3.2,
+          "z": -2.889,
+          "source": "IzakayaNavigationReview/analysis/navigation_audit.json (Path3 (22))"
+        }
+      ]
+    }
+  ]
+}

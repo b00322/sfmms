@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-electron/
+dist-cli/
+out/
+build/
+release/
+*.tsbuildinfo
+
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+tools/extractor/publish/
+tools/cli-launcher/bin/
+
+# Test & runtime artifacts
+test-artifacts/
+playwright-report/
+test-results/
+coverage/
+*.log
+npm-debug.log*
+
+# Local caches & OS junk
+.cache/
+.tmp/
+.DS_Store
+Thumbs.db
+desktop.ini

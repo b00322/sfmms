@@ -1,0 +1,439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sfm-mission-studio.local/schema/project.sfmproj.schema.json",
+  "title": "SFM Mission Studio Project Core IR (v1.0.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "meta",
+    "worldRegistry",
+    "spatialCatalog",
+    "outfitPresets",
+    "tracks",
+    "v2Extensions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "author",
+        "description",
+        "mode",
+        "createdAt",
+        "updatedAt",
+        "exportConfig"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "author": { "type": "string" },
+        "description": { "type": "string" },
+        "mode": { "type": "string", "enum": ["v1", "v2"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "exportConfig": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["targetSubdir", "bundleAsMultiFile"],
+          "properties": {
+            "targetSubdir": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_\\-\\u4e00-\\u9fa5 ]+$"
+            },
+            "bundleAsMultiFile": { "type": "boolean" },
+            "defaultGameDir": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "worldRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maps"],
+      "properties": {
+        "maps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WorldMapRef" }
+        }
+      }
+    },
+    "spatialCatalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zones", "landmarks"],
+      "properties": {
+        "zones": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ZoneDef" }
+        },
+        "landmarks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/LandmarkDef" }
+        }
+      }
+    },
+    "outfitPresets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/OutfitPresetDef" }
+    },
+    "tracks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/MissionTrack" }
+    },
+    "v2Extensions": {
+      "type": "object",
+      "description": "Reserved container for M5 V2 compiler data (meta.json locales, global variables, NPCs, raw .code escape hatches).",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "Vec3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "Quat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rx", "ry", "rz", "rw"],
+      "properties": {
+        "rx": { "type": "number" },
+        "ry": { "type": "number" },
+        "rz": { "type": "number" },
+        "rw": { "type": "number" }
+      }
+    },
+    "WorldMapRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "stageType", "sourceType", "sceneName"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "stageType": { "type": "string", "minLength": 1 },
+        "sourceType": { "type": "string", "enum": ["official", "mod", "customBundle"] },
+        "sceneName": { "type": "string" },
+        "customBundlePath": { "type": ["string", "null"] }
+      }
+    },
+    "AreaBase": {
+      "type": "object",
+      "properties": {
+        "stage": { "type": "string", "minLength": 1 },
+        "outlineHidden": { "type": "boolean" },
+        "compassHidden": { "type": "boolean" },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "SphereArea": {
+      "allOf": [
+        { "$ref": "#/$defs/AreaBase" },
+        {
+          "type": "object",
+          "required": ["type", "stage", "x", "y", "z", "r"],
+          "properties": {
+            "type": { "const": "sphere" },
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "z": { "type": "number" },
+            "r": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    },
+    "CylinderArea": {
+      "allOf": [
+        { "$ref": "#/$defs/AreaBase" },
+        {
+          "type": "object",
+          "required": ["type", "stage", "x", "y", "z", "r", "h"],
+          "properties": {
+            "type": { "const": "cylinder" },
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "z": { "type": "number" },
+            "r": { "type": "number", "exclusiveMinimum": 0 },
+            "h": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    },
+    "CuboidArea": {
+      "allOf": [
+        { "$ref": "#/$defs/AreaBase" },
+        {
+          "type": "object",
+          "required": ["type", "stage", "x1", "y1", "z1", "x2", "y2", "z2", "w", "h"],
+          "properties": {
+            "type": { "const": "cuboid" },
+            "x1": { "type": "number" },
+            "y1": { "type": "number" },
+            "z1": { "type": "number" },
+            "x2": { "type": "number" },
+            "y2": { "type": "number" },
+            "z2": { "type": "number" },
+            "w": { "type": "number", "exclusiveMinimum": 0 },
+            "h": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      ]
+    },
+    "StageArea": {
+      "allOf": [
+        { "$ref": "#/$defs/AreaBase" },
+        {
+          "type": "object",
+          "required": ["type", "stage"],
+          "properties": {
+            "type": { "const": "stage" }
+          }
+        }
+      ]
+    },
+    "AreaDef": {
+      "oneOf": [
+        { "$ref": "#/$defs/SphereArea" },
+        { "$ref": "#/$defs/CylinderArea" },
+        { "$ref": "#/$defs/CuboidArea" },
+        { "$ref": "#/$defs/StageArea" }
+      ]
+    },
+    "ZoneDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "areas"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "color": { "type": "string" },
+        "notes": { "type": "string" },
+        "areas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AreaDef" }
+        },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "LandmarkDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "stage", "position"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "stage": { "type": "string", "minLength": 1 },
+        "position": { "$ref": "#/$defs/Vec3" },
+        "yaw": { "type": ["number", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "OutfitPresetDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "parts"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "type": "string" },
+        "unequipAllFirst": { "type": "boolean", "default": false },
+        "parts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "SubConditionDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "condition"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "condition": { "type": "string" },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "ItemConditionDef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "zone"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "zone": { "type": "string", "minLength": 1 },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "NextCheckpointSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selectorType"],
+      "properties": {
+        "selectorType": {
+          "type": "string",
+          "enum": ["NextIndex", "SpecificId", "RandomId"]
+        },
+        "id": { "type": "string" },
+        "ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "MissionAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "params": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "presetId": {
+          "type": ["string", "null"],
+          "description": "Optional editor metadata referencing an OutfitPresetDef when generated from a one-click preset."
+        },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "ConditionBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string" },
+        "failDescription": { "type": "string" },
+        "condition": { "type": "string" },
+        "duration": { "type": "number", "minimum": 0 },
+        "rp": { "type": "number" },
+        "rpPerSec": { "type": "number" },
+        "reset": { "type": "boolean" },
+        "hideProgress": { "type": "boolean" },
+        "hidePanel": { "type": "boolean" },
+        "itemConditions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ItemConditionDef" }
+        },
+        "onMetCondition": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MissionAction" }
+        },
+        "onViolateCondition": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MissionAction" }
+        },
+        "onComplete": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/MissionAction" }
+        },
+        "nextCheckpoint": {
+          "anyOf": [
+            { "$ref": "#/$defs/NextCheckpointSelector" },
+            { "type": "null" }
+          ]
+        },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "CheckpointNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uid", "zoneId", "position2d"],
+      "properties": {
+        "uid": { "type": "string", "minLength": 1 },
+        "id": { "type": ["string", "null"] },
+        "label": { "type": "string" },
+        "zoneId": { "type": "string" },
+        "category": { "type": ["string", "null"] },
+        "activate": { "type": ["string", "null"] },
+        "deactivate": { "type": ["string", "null"] },
+        "rpCondition": { "type": ["number", "null"] },
+        "missionCountCondition": { "type": ["number", "null"] },
+        "comment": { "type": ["string", "null"] },
+        "position2d": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" }
+          }
+        },
+        "condition": {
+          "anyOf": [
+            { "$ref": "#/$defs/ConditionBlock" },
+            { "type": "null" }
+          ]
+        },
+        "travelCondition": {
+          "anyOf": [
+            { "$ref": "#/$defs/ConditionBlock" },
+            { "type": "null" }
+          ]
+        },
+        "nextCheckpoint": {
+          "anyOf": [
+            { "$ref": "#/$defs/NextCheckpointSelector" },
+            { "type": "null" }
+          ]
+        },
+        "v2": {
+          "type": "object",
+          "description": "Reserved per-node extension slot for M5 V2 mode.",
+          "additionalProperties": true
+        },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "MissionTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fileName",
+        "title",
+        "enabled",
+        "listMission",
+        "addTitleInList",
+        "addTitleInPanel",
+        "subconditions",
+        "checkpoints"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "fileName": { "type": "string", "minLength": 1 },
+        "title": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "listMission": { "type": ["boolean", "null"] },
+        "addTitleInList": { "type": ["boolean", "null"] },
+        "addTitleInPanel": { "type": ["boolean", "null"] },
+        "zoneIdsFilter": {
+          "type": ["array", "null"],
+          "items": { "type": "string" },
+          "description": "Optional explicit subset of spatialCatalog.zones exported into this track file; null means export all zones referenced by this track."
+        },
+        "subconditions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SubConditionDef" }
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CheckpointNode" }
+        },
+        "extensions": { "type": "object", "additionalProperties": true }
+      }
+    }
+  }
+}

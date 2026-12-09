@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{51D7B844-97B7-4804-8977-F5D8C620702E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SfmExtractor", "src\SfmExtractor\SfmExtractor.csproj", "{5D29501F-DA0A-4932-874D-E3ACC1BD52E4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{C888522F-9B5D-4B50-B687-8CC72FA64994}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SfmExtractor.Tests", "tests\SfmExtractor.Tests\SfmExtractor.Tests.csproj", "{D756B56D-357F-4107-863B-66D608B62DA0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5D29501F-DA0A-4932-874D-E3ACC1BD52E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D29501F-DA0A-4932-874D-E3ACC1BD52E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D29501F-DA0A-4932-874D-E3ACC1BD52E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D29501F-DA0A-4932-874D-E3ACC1BD52E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D756B56D-357F-4107-863B-66D608B62DA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D756B56D-357F-4107-863B-66D608B62DA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D756B56D-357F-4107-863B-66D608B62DA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D756B56D-357F-4107-863B-66D608B62DA0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5D29501F-DA0A-4932-874D-E3ACC1BD52E4} = {51D7B844-97B7-4804-8977-F5D8C620702E}
+		{D756B56D-357F-4107-863B-66D608B62DA0} = {C888522F-9B5D-4B50-B687-8CC72FA64994}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>sfm-extractor</AssemblyName>
+    <Version>0.3.1</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SfmExtractor.Tests" />
+    <EmbeddedResource Include="../../../../shared/dictionaries/stages.json" LogicalName="SfmExtractor.stages.json" />
+    <PackageReference Include="AssetsTools.NET" Version="3.0.5" />
+    <PackageReference Include="SharpGLTF.Toolkit" Version="1.0.7" />
+    <PackageReference Include="AssetRipper.TextureDecoder" Version="2.7.0" />
+    <!-- UABEA TypeTreeDumper class package, ReleaseFiles/classdata.tpk at 5adb448deeefa1b88881f1fa44243009b352db3a. -->
+    <None Update="classdata.tpk" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

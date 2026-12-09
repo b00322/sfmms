@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": "ExposureUnnoticed2.Master.Stage.StageType (IL2CPP) + MAP_BASELINE.md + 324 V1 corpus",
+  "stages": [
+    { "id": "Apart", "enumValue": 0, "labelZh": "主角公寓", "category": "official", "defaultSceneName": "Apartment", "v1CorpusCount": 106 },
+    { "id": "Convenience", "enumValue": 6, "labelZh": "便利店", "category": "official", "defaultSceneName": "Konbini", "v1CorpusCount": 191 },
+    { "id": "FashionShop", "enumValue": 7, "labelZh": "服装店", "category": "official", "defaultSceneName": "Fashion_shop", "v1CorpusCount": 97 },
+    { "id": "Residence", "enumValue": 10, "labelZh": "住宅区", "category": "official", "defaultSceneName": "Night_Demo 1", "v1CorpusCount": 615 },
+    { "id": "ShoppingMall", "enumValue": 11, "labelZh": "购物中心", "category": "official", "defaultSceneName": "Mall", "v1CorpusCount": 212 },
+    { "id": "StationFront", "enumValue": 12, "labelZh": "车站前 / 繁华街", "category": "official", "defaultSceneName": "StationFront", "v1CorpusCount": 259 },
+    { "id": "Park", "enumValue": 14, "labelZh": "公园", "category": "official", "defaultSceneName": "MyPark", "v1CorpusCount": 499 },
+    { "id": "Mansion", "enumValue": 15, "labelZh": "高级公寓 / 豪宅", "category": "official", "defaultSceneName": "Mansion", "v1CorpusCount": 273 },
+    { "id": "BarberShop", "enumValue": 8, "labelZh": "扩展槽：理发店（社区常用：图书馆）", "category": "mod_slot", "defaultSceneName": null, "v1CorpusCount": 0 },
+    { "id": "TokyoStreet", "enumValue": 1, "labelZh": "扩展槽：东京街（社区常用：居酒屋）", "category": "mod_slot", "defaultSceneName": null, "v1CorpusCount": 0 },
+    { "id": "Suburbs", "enumValue": 3, "labelZh": "扩展槽：郊区（未启用）", "category": "mod_slot", "defaultSceneName": null, "v1CorpusCount": 0 },
+    { "id": "Street", "enumValue": 4, "labelZh": "扩展槽：街道（未启用）", "category": "mod_slot", "defaultSceneName": null, "v1CorpusCount": 0 },
+    { "id": "City", "enumValue": 5, "labelZh": "扩展槽：市区（未启用）", "category": "mod_slot", "defaultSceneName": null, "v1CorpusCount": 0 },
+    { "id": "Laundry", "enumValue": 9, "labelZh": "扩展槽：洗衣店（未启用）", "category": "mod_slot", "defaultSceneName": null, "v1CorpusCount": 0 },
+    { "id": "Underpass", "enumValue": 13, "labelZh": "扩展槽：地下通道（未启用）", "category": "mod_slot", "defaultSceneName": null, "v1CorpusCount": 0 },
+    { "id": "None", "enumValue": 2, "labelZh": "无 / 不限场景", "category": "special", "defaultSceneName": null, "v1CorpusCount": 2 }
+  ]
+}

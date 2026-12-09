@@ -1,0 +1,400 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "id": "proj-v2-golden-001",
+    "name": "V2 黄金夹具：商城与公园委托演练",
+    "author": "SFM Mission Studio",
+    "description": "M5 锁定黄金测试夹具：纯原版地图（ShoppingMall + Park），覆盖全部 9 类 V2 节点、短信多选项分支、NPC 模板库与带路路点、按 F 互动多选项、字幕队列、高潮上升沿监听、跨图安全落位、意图动作与逃生舱。",
+    "mode": "v2",
+    "createdAt": "2026-12-08T00:00:00Z",
+    "updatedAt": "2026-12-08T00:00:00Z",
+    "exportConfig": {
+      "targetSubdir": "GoldenV2Sample",
+      "bundleAsMultiFile": true,
+      "defaultGameDir": null
+    }
+  },
+  "worldRegistry": {
+    "maps": [
+      {
+        "id": "ShoppingMall",
+        "displayName": "购物中心 (ShoppingMall)",
+        "stageType": "ShoppingMall",
+        "sourceType": "official",
+        "sceneName": "Mall",
+        "customBundlePath": null
+      },
+      {
+        "id": "Park",
+        "displayName": "公园 (Park)",
+        "stageType": "Park",
+        "sourceType": "official",
+        "sceneName": "MyPark",
+        "customBundlePath": null
+      }
+    ]
+  },
+  "spatialCatalog": {
+    "zones": [
+      {
+        "id": "mall_1f_entry",
+        "label": "购物中心 1F 入口",
+        "color": "#55cfc3",
+        "areas": [
+          { "type": "sphere", "stage": "ShoppingMall", "x": 19.35, "y": -8.53, "z": 14.48, "r": 2.4 }
+        ]
+      },
+      {
+        "id": "mall_2f_bench",
+        "label": "购物中心 2F 扶梯长椅区",
+        "color": "#eab66b",
+        "areas": [
+          { "type": "cylinder", "stage": "ShoppingMall", "x": 2.42, "y": -3.15, "z": 16.29, "r": 2.2, "h": 2.4 }
+        ]
+      },
+      {
+        "id": "park_fountain",
+        "label": "公园喷泉广场步道",
+        "color": "#78adf5",
+        "areas": [
+          { "type": "sphere", "stage": "Park", "x": 68.07, "y": 50.05, "z": 37.49, "r": 2.6 }
+        ]
+      },
+      {
+        "id": "park_gazebo",
+        "label": "公园西南侧凉亭",
+        "color": "#ee92b4",
+        "areas": [
+          { "type": "cylinder", "stage": "Park", "x": 35.3, "y": 50.07, "z": 41.8, "r": 2.4, "h": 2.4 }
+        ]
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "lm_mall_entry",
+        "name": "购物中心 1F 入口地标",
+        "stage": "ShoppingMall",
+        "position": { "x": 19.35, "y": -8.53, "z": 14.48 },
+        "yaw": 180
+      }
+    ]
+  },
+  "outfitPresets": [
+    {
+      "id": "preset_light_coat",
+      "name": "轻装外搭套装",
+      "category": "日常",
+      "unequipAllFirst": false,
+      "parts": []
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track_main",
+      "fileName": "main_story.code",
+      "title": "主线委托",
+      "enabled": true,
+      "listMission": true,
+      "addTitleInList": true,
+      "addTitleInPanel": true,
+      "subconditions": [],
+      "checkpoints": [
+        {
+          "uid": "node_chat_intro",
+          "id": "v2_chat_intro",
+          "label": "开场手机委托短信",
+          "zoneId": "",
+          "position2d": { "x": 40, "y": 140 },
+          "v2": {
+            "nodeType": "chat",
+            "contactName": "神秘委托人",
+            "blocking": true,
+            "panelPrompt": "打开手机查看新短信并选择回复",
+            "messages": [
+              { "id": "msg_1", "sender": "npc", "text": "今晚在购物中心一楼入口见，准备好了吗？", "delaySec": 0.5 },
+              { "id": "msg_2", "sender": "npc", "text": "你可以先整理装束，也可以直接赴约。", "delaySec": 1.2 }
+            ],
+            "choices": [
+              { "id": "ch_accept", "buttonText": "马上出发", "replyText": "我知道了，现在就过去。", "nextCheckpointId": "v2_action_prep" },
+              { "id": "ch_direct", "buttonText": "直接去见联络人", "replyText": "不用准备，我直接去找联络人。", "nextCheckpointId": "v2_npc_spawn" }
+            ]
+          }
+        },
+        {
+          "uid": "node_action_prep",
+          "id": "v2_action_prep",
+          "label": "整理外套与提示音",
+          "zoneId": "",
+          "position2d": { "x": 380, "y": 40 },
+          "nextCheckpoint": { "selectorType": "SpecificId", "id": "v2_npc_spawn" },
+          "v2": {
+            "nodeType": "actionStep",
+            "summary": "调整外套前襟并播放确认提示音",
+            "actions": [
+              { "id": "act_coat", "type": "setCoatState", "params": { "state": "OpenA1" } },
+              { "id": "act_sfx", "type": "playSound", "params": { "sound": "UiDecide", "volume": 0.8 } }
+            ],
+            "delayAfterSec": 0.5
+          }
+        },
+        {
+          "uid": "node_npc_spawn",
+          "id": "v2_npc_spawn",
+          "label": "在入口生成联络人并带路",
+          "zoneId": "mall_1f_entry",
+          "position2d": { "x": 720, "y": 140 },
+          "nextCheckpoint": { "selectorType": "SpecificId", "id": "v2_interact_brief" },
+          "v2": {
+            "nodeType": "npc",
+            "operation": "spawn",
+            "npcVar": "guideNpc",
+            "templateId": "npc_guide_rin",
+            "spawnPoint": {
+              "stage": "ShoppingMall",
+              "x": 20.11,
+              "y": -8.53,
+              "z": 4.44,
+              "yaw": 180,
+              "sourceZoneId": "mall_1f_entry",
+              "sourceAreaIndex": 0
+            },
+            "spawnDelaySec": 0.6,
+            "waypoints": [
+              {
+                "id": "wp_1",
+                "label": "入口通道中段",
+                "stage": "ShoppingMall",
+                "x": 19.35,
+                "y": -8.53,
+                "z": 14.48,
+                "yaw": 0,
+                "compensationOffsetM": 0.6,
+                "waitSec": 0
+              }
+            ],
+            "waitForPlayer": true,
+            "followDistanceM": 3.0,
+            "arrivalRadiusM": 1.2,
+            "stopAtEnd": true,
+            "panelPrompt": "前往购物中心一楼与联络人会合"
+          }
+        },
+        {
+          "uid": "node_interact_brief",
+          "id": "v2_interact_brief",
+          "label": "按 F 与联络人确认接头",
+          "zoneId": "mall_1f_entry",
+          "position2d": { "x": 1060, "y": 140 },
+          "nextCheckpoint": { "selectorType": "SpecificId", "id": "v2_subtitle_brief" },
+          "v2": {
+            "nodeType": "interact",
+            "point": {
+              "stage": "ShoppingMall",
+              "x": 19.35,
+              "y": -8.53,
+              "z": 14.48,
+              "yaw": 180,
+              "sourceZoneId": "mall_1f_entry",
+              "sourceAreaIndex": 0
+            },
+            "radius": 1.5,
+            "promptText": "与联络人接头",
+            "travelPrompt": "靠近一楼入口处的联络人并按 F 接头",
+            "requireCondition": "",
+            "hideOutline": false,
+            "hideCompass": false,
+            "options": [],
+            "onInteractActions": [
+              { "id": "act_int_sfx", "type": "playSound", "params": { "sound": "UiDecide", "volume": 0.8 } }
+            ]
+          }
+        },
+        {
+          "uid": "node_subtitle_brief",
+          "id": "v2_subtitle_brief",
+          "label": "联络人嘱托字幕演出",
+          "zoneId": "",
+          "position2d": { "x": 1400, "y": 140 },
+          "nextCheckpoint": { "selectorType": "SpecificId", "id": "v2_obj_hold" },
+          "v2": {
+            "nodeType": "subtitle",
+            "lines": [
+              { "id": "sub_1", "speaker": "联络人", "text": "先去二楼扶梯旁的长椅区停留片刻，不要引起骚动。", "delaySec": 0.2, "durationSec": 3.0, "color": "#f4f7fb" },
+              { "id": "sub_2", "speaker": "真菜香", "text": "明白了，我这就上去。", "delaySec": 3.4, "durationSec": 2.2, "color": "#ffe082" }
+            ],
+            "waitForCompletion": true,
+            "blackscreen": {
+              "enabled": false,
+              "fadeInSec": 0.3,
+              "durationSec": 0.5,
+              "fadeOutSec": 0.4,
+              "color": "#000000"
+            }
+          }
+        },
+        {
+          "uid": "node_obj_hold",
+          "id": "v2_obj_hold",
+          "label": "二楼长椅区持续停留挑战",
+          "zoneId": "mall_2f_bench",
+          "position2d": { "x": 1740, "y": 140 },
+          "nextCheckpoint": { "selectorType": "SpecificId", "id": "v2_warp_park" },
+          "v2": {
+            "nodeType": "objective",
+            "travelPrompt": "前往二楼扶梯旁的长椅区",
+            "arrivalPrompt": "在长椅区保持停留 5 秒",
+            "failPrompt": "离开太早了，请回到二楼长椅区继续",
+            "condition": "",
+            "travelCondition": "",
+            "durationSec": 5,
+            "showGauge": true,
+            "violateBehavior": "pause",
+            "returnZoneId": null,
+            "rp": 100,
+            "hidePanel": false,
+            "onMetActions": [],
+            "onViolateActions": [],
+            "onCompleteActions": [
+              { "id": "act_obj_rp", "type": "addRp", "params": { "amount": 100 } }
+            ]
+          }
+        },
+        {
+          "uid": "node_warp_park",
+          "id": "v2_warp_park",
+          "label": "安全转移至公园喷泉广场",
+          "zoneId": "park_fountain",
+          "position2d": { "x": 2080, "y": 140 },
+          "nextCheckpoint": { "selectorType": "SpecificId", "id": "v2_orgasm_park" },
+          "v2": {
+            "nodeType": "stageWarp",
+            "destination": {
+              "stage": "Park",
+              "x": 68.07,
+              "y": 50.05,
+              "z": 37.49,
+              "yaw": 270,
+              "sourceZoneId": "park_fountain",
+              "sourceAreaIndex": 0
+            },
+            "daytime": false,
+            "useBlackscreen": true,
+            "lockDurationSec": 0.8,
+            "panelPrompt": "正在前往夜晚的公园喷泉广场"
+          }
+        },
+        {
+          "uid": "node_orgasm_park",
+          "id": "v2_orgasm_park",
+          "label": "凉亭旁高潮上升沿挑战",
+          "zoneId": "park_gazebo",
+          "position2d": { "x": 2420, "y": 140 },
+          "nextCheckpoint": { "selectorType": "SpecificId", "id": "v2_raw_finish" },
+          "v2": {
+            "nodeType": "orgasmEdge",
+            "targetCount": 1,
+            "panelPrompt": "前往公园西南侧凉亭附近完成 1 次高潮挑战",
+            "requireInsideZone": true,
+            "showGauge": true,
+            "rpPerOrgasm": 150,
+            "onEachOrgasmActions": [
+              { "id": "act_org_rp", "type": "addRp", "params": { "amount": 150 } }
+            ],
+            "onCompleteActions": [
+              { "id": "act_org_done", "type": "playSound", "params": { "sound": "UICompleteMission", "volume": 0.9 } }
+            ]
+          }
+        },
+        {
+          "uid": "node_raw_finish",
+          "id": "v2_raw_finish",
+          "label": "收尾自定义脚本（逃生舱）",
+          "zoneId": "",
+          "position2d": { "x": 2760, "y": 140 },
+          "v2": {
+            "nodeType": "rawCode",
+            "code": "gv2Completed = true\nPlaySoundEffect(\"UICompleteMission\")",
+            "autoContinue": true,
+            "notes": "记录本次演练已完成并播放任务完成提示音"
+          }
+        }
+      ],
+      "extensions": {
+        "__studioGroups": [
+          {
+            "id": "group_1",
+            "title": "第一幕 · 购物中心接头",
+            "color": "#55cfc3",
+            "x": 16,
+            "y": 0,
+            "width": 1990,
+            "height": 340,
+            "memberUids": [
+              "node_chat_intro",
+              "node_action_prep",
+              "node_npc_spawn",
+              "node_interact_brief",
+              "node_subtitle_brief",
+              "node_obj_hold"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "v2Extensions": {
+    "v2SchemaVersion": "2.0.0",
+    "prefix": "gv2",
+    "meta": {
+      "title": { "Sc": "V2 黄金夹具：商城与公园委托" },
+      "description": { "Sc": "覆盖 9 类 V2 节点的官方黄金测试工程。" },
+      "defaultActive": true,
+      "settings": [
+        {
+          "id": "set_label_1",
+          "type": "Label",
+          "title": { "Sc": "基础选项" }
+        },
+        {
+          "id": "set_fast_mode",
+          "name": "fast_mode",
+          "type": "Boolean",
+          "title": { "Sc": "缩短等待节奏" },
+          "defaultValue": false
+        }
+      ]
+    },
+    "npcCatalog": [
+      {
+        "id": "npc_guide_rin",
+        "name": "联络人·凛",
+        "avatarType": "NewFemale",
+        "body": 1,
+        "face": 2,
+        "hair": 3,
+        "size": 1.0,
+        "glasses": false,
+        "headset": false,
+        "smartphone": true,
+        "skipStrangeness": true,
+        "notes": "商城入口负责引导的女性联络人"
+      }
+    ],
+    "variables": [
+      {
+        "id": "var_completed",
+        "name": "gv2Completed",
+        "label": "任务已完成标记",
+        "scope": "save",
+        "valueType": "boolean",
+        "defaultValue": false,
+        "notes": "记录是否通关本黄金测试任务"
+      }
+    ],
+    "compilerOptions": {
+      "splitFiles": true,
+      "enableDebugLog": false,
+      "autoRestoreGameOver": true
+    }
+  }
+}

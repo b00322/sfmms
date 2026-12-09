@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sfm-mission-studio.local/schema/sidecar.extract.schema.json",
+  "title": "SFM Extractor Extract Response & Cache Meta",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "extractorVersion",
+    "mapId",
+    "stageType",
+    "sourceType",
+    "sceneName",
+    "contentHash",
+    "cacheHit",
+    "elapsedMs",
+    "cacheDir",
+    "files",
+    "bounds",
+    "coordinateSystem",
+    "defaultCamera",
+    "stats",
+    "warnings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "extractorVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mapId": { "type": "string", "minLength": 1 },
+    "stageType": { "type": "string", "minLength": 1 },
+    "sourceType": {
+      "type": "string",
+      "enum": ["official", "mod", "customBundle"]
+    },
+    "sceneName": { "type": "string", "minLength": 1 },
+    "contentHash": { "type": "string", "minLength": 1 },
+    "cacheHit": { "type": "boolean" },
+    "elapsedMs": { "type": "number", "minimum": 0 },
+    "cacheDir": { "type": "string", "minLength": 1 },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sceneGlb", "collidersGlb", "metaJson"],
+      "properties": {
+        "sceneGlb": { "type": "string", "minLength": 1 },
+        "collidersGlb": { "type": "string", "minLength": 1 },
+        "metaJson": { "type": "string", "minLength": 1 }
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max", "center", "size"],
+      "properties": {
+        "min": { "$ref": "#/$defs/Vec3" },
+        "max": { "$ref": "#/$defs/Vec3" },
+        "center": { "$ref": "#/$defs/Vec3" },
+        "size": { "$ref": "#/$defs/Vec3" }
+      }
+    },
+    "coordinateSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unityHandedness",
+        "gltfHandedness",
+        "axisConversion",
+        "loaderOffset",
+        "loaderRotationYDeg"
+      ],
+      "properties": {
+        "unityHandedness": { "const": "left" },
+        "gltfHandedness": { "const": "right" },
+        "axisConversion": {
+          "const": "negateX",
+          "description": "Unity(x,y,z) <-> glTF(-x,y,z); triangle winding flipped (i0,i2,i1); Quat(qx,qy,qz,qw) <-> (qx,-qy,-qz,qw)."
+        },
+        "loaderOffset": { "$ref": "#/$defs/Vec3" },
+        "loaderRotationYDeg": { "type": "number" }
+      }
+    },
+    "defaultCamera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "lookAt"],
+      "properties": {
+        "position": { "$ref": "#/$defs/Vec3" },
+        "lookAt": { "$ref": "#/$defs/Vec3" }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "meshCount",
+        "vertexCount",
+        "triangleCount",
+        "materialCount",
+        "textureCount",
+        "terrainCount",
+        "colliderCount",
+        "colliderTriangleCount"
+      ],
+      "properties": {
+        "meshCount": { "type": "integer", "minimum": 0 },
+        "vertexCount": { "type": "integer", "minimum": 0 },
+        "triangleCount": { "type": "integer", "minimum": 0 },
+        "materialCount": { "type": "integer", "minimum": 0 },
+        "textureCount": { "type": "integer", "minimum": 0 },
+        "terrainCount": { "type": "integer", "minimum": 0 },
+        "colliderCount": { "type": "integer", "minimum": 0 },
+        "colliderTriangleCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "Vec3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}

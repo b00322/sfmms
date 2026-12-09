@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sfm-mission-studio.local/schema/sidecar.health.schema.json",
+  "title": "SFM Extractor Health Response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "status",
+    "extractorVersion",
+    "dotnetRuntime",
+    "supportedUnityVersions",
+    "capabilities"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "degraded", "error"]
+    },
+    "extractorVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dotnetRuntime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supportedUnityVersions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "officialDataUnity3d",
+        "modAssetBundle",
+        "terrainMesh",
+        "colliderExport",
+        "textureDecode"
+      ],
+      "properties": {
+        "officialDataUnity3d": { "type": "boolean" },
+        "modAssetBundle": { "type": "boolean" },
+        "terrainMesh": { "type": "boolean" },
+        "colliderExport": { "type": "boolean" },
+        "textureDecode": { "type": "boolean" }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    }
+  }
+}

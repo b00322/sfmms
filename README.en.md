@@ -2,7 +2,7 @@
 
 # SFM Mission Studio
 
-**A Desktop 3D Visual Mission Editor, Safe Script Compiler & CLI Toolchain for *Secret Flasher Manaka***
+**A Desktop 3D Visual Mission Editor, Safe Script Compiler, CLI & Built-in MCP Server for *Secret Flasher Manaka***
 
 [简体中文](README.md) | **English** | [日本語](README.ja.md)
 
@@ -10,7 +10,7 @@
 
 ---
 
-SFM Mission Studio is a local, offline **Windows x64 desktop visual mission authoring tool** (portable, zero external runtime dependencies). It combines a Unity 3D scene extractor and interactive 3D viewport, a multi-track node-graph editor, a bidirectional V1 JSON editor, a safe V2 `.code` compiler, and the `sfmms` CLI with headless 3D snapshot rendering and an AI Agent skill pack.
+SFM Mission Studio is a local, offline **Windows x64 desktop visual mission authoring tool** (portable, zero external runtime dependencies). It combines a Unity 3D scene extractor and interactive 3D viewport, a multi-track node-graph editor, a bidirectional V1 JSON editor, a safe V2 `.code` compiler, and the `sfmms` CLI with headless 3D snapshot rendering and a built-in offline **MCP Server with a deep verified game mechanics knowledge base**.
 
 > **Multilingual Support**:
 > - **Multilingual Desktop GUI**: Native live UI switching across **Simplified Chinese (`简体中文`), English, and Japanese (`日本語`)** directly from the top toolbar (persisted across restarts and auto-detected on first launch).
@@ -48,10 +48,12 @@ SFM Mission Studio is a local, offline **Windows x64 desktop visual mission auth
 
 ![V1 to V2 Migration Report](docs/showcase/04_v1_to_v2_upgrade_report.png)
 
-### 5. `sfmms` CLI, Headless 3D Snapshots & AI Agent Skill
-- Portable release bundles a zero-dependency `sfmms.exe` with `--json` structured output, dictionary/schema/map inspection, strict validation, i18n text export/apply, packaging, and preview-confirmed sync.
-- `sfmms preview` renders headless 3D screenshots in project mode (`--all-zones` 4-way eye-level + auto-avoiding overview) or free-camera batch mode (`--map` + `--pos`/`--look-at`/`--shots`), automatically falling back between hardware GPU and SwiftShader while coexisting with the desktop GUI.
-- Includes a self-contained AI Agent skill at [docs/skills/sfmms/SKILL.md](docs/skills/sfmms/SKILL.md) with game mechanics and V2 cookbook references.
+### 5. Built-in Offline MCP Server, Deep Mechanics Knowledge Base & `sfmms` CLI
+- **Zero-Dependency `stdio` MCP Server (`sfmms.exe mcp`)**: Works out of the box with Claude Desktop, Cherry Studio, Cursor, Cline, LM Studio, and other MCP clients—even clients without shell access or local filesystem write permissions.
+  - **12 High-Cohesion MCP Tools**: Bilingual mechanics search (`sfm_kb_search` / `sfm_kb_read`), cross-dictionary & schema lookup (`sfm_dict_query`), diagnostics & map scanning (`sfm_doctor` / `sfm_map_query`), **native `image/png` 3D viewport snapshots** (`sfm_preview`), **controlled scoped project reads and atomic `patch`/`replace` writes** (`sfm_project_read` / `sfm_project_create` / `sfm_project_write`), validation, inline localization (`sfm_project_i18n`), and two-step confirmed build/sync (`sfm_build_and_sync`).
+  - **10 MCP Resources & 4 Built-in Prompts**: Ready-to-use workflows for mission design, debugging/review, localization, and V1-to-V2 upgrades.
+- **Built-in 153 KB Verified Game Mechanics Knowledge Base (8 Guides)**: Covers NPC sightlines/alertness/noise caps & GameOver chain, player exposure/coat layers/climax & urination, all 10 adult toys / 3 handcuff variants & `CanUseHand` restrictions, all 8 official stages / day-night spawning & changing-room/toilet lock rules, scoring/enums, and the V2 cookbook. Powered by bilingual tokenization + cross-lingual domain synonyms + BM25 ranking with top-1 inline content and batch section reads (also exposed via `sfmms kb search / read`).
+- **`sfmms` CLI & Headless 3D Snapshots**: Portable `sfmms.exe` with `--json` output, `sfmms preview` headless 3D rendering (automatic GPU / SwiftShader fallback, GUI-concurrent), and a self-contained Agent skill at [docs/skills/sfmms/SKILL.md](docs/skills/sfmms/SKILL.md).
 
 ---
 
@@ -61,7 +63,11 @@ SFM Mission Studio is a local, offline **Windows x64 desktop visual mission auth
 1. Download the latest `SFM-Mission-Studio-v*-win-x64.zip` from **GitHub Releases**.
 2. Extract the archive and double-click **`SFM Mission Studio.exe`** (no Node.js or .NET installation required).
 3. Select your local game directory in the left sidebar and scan maps to start building in 3D.
-4. Full manuals (Simplified Chinese): [USER_GUIDE_CN.md](USER_GUIDE_CN.md) (V1) · [USER_GUIDE_V2_CN.md](USER_GUIDE_V2_CN.md) (V2).
+4. **Connect to any local MCP client (Claude Desktop, Cherry Studio, Cursor, etc.)**: Run the command below in your extracted release folder and paste the generated `mcpServers` JSON directly into your client config:
+   ```powershell
+   .\sfmms.exe mcp --print-config
+   ```
+5. Full manuals (Simplified Chinese): [USER_GUIDE_CN.md](USER_GUIDE_CN.md) (V1) · [USER_GUIDE_V2_CN.md](USER_GUIDE_V2_CN.md) (V2).
 
 ### For Developers (Build from Source)
 
@@ -102,7 +108,7 @@ npm run package
 
 ```text
 SFM_MissionStudio/
-├── apps/desktop/            # Electron main/renderer, React/TS UI, Three.js viewport, React Flow canvas, V1/V2 compilers & sfmms CLI
+├── apps/desktop/            # Electron main/renderer, React/TS UI, Three.js viewport, React Flow canvas, V1/V2 compilers, sfmms CLI & MCP server
 ├── tools/
 │   ├── extractor/           # C# .NET 8 Unity scene extractor sidecar (data.unity3d / scene.bundle -> glTF)
 │   └── cli-launcher/        # Lightweight zero-dependency Windows sfmms.exe launcher
@@ -115,7 +121,7 @@ SFM_MissionStudio/
 ├── docs/
 │   ├── ARCHITECTURE.md      # 4-layer architecture overview
 │   ├── showcase/            # UI showcase screenshots
-│   └── skills/sfmms/        # AI Agent CLI skill & reference guides
+│   └── skills/sfmms/        # AI Agent CLI skill & 8 verified game mechanics / authoring knowledge guides
 ├── USER_GUIDE_CN.md         # V1 user manual (Simplified Chinese)
 ├── USER_GUIDE_V2_CN.md      # V2 user manual (Simplified Chinese)
 ├── PrisonBreak.md           # AI Coding Agent workspace guide (rename to AGENTS.md to activate)

@@ -45,7 +45,7 @@ function normalized(project: Project) {
   }
 }
 
-async function save(ctx: Context, path: string, project: Project, overwrite = false) {
+export async function save(ctx: Context, path: string, project: Project, overwrite = false) {
   const content = normalized(project);
   const target = await ctx.writable(path);
   if (!/\.sfmproj\.json$/i.test(target)) throw new CliError('请选择 .sfmproj.json 文件。');
@@ -78,41 +78,47 @@ export async function importV1(ctx: Context, paths: string[], opts: Options) {
   const out = opts.require('out');
   const files = paths.map(path => resolve(path));
   const inputs = await Promise.all(files.map(file => stat(file)));
+  if (opts.has('overwrite')) {
+    const target = await canonical(await ctx.writable(out));
+    if ((await Promise.all(files.map(canonical))).includes(target)) throw new CliError('导入不能覆盖源 V1 文件。');
+  }
   if (inputs.some(input => !input.isFile()) && (files.length !== 1 || !inputs[0].isDirectory())) {
     throw new CliError('请输入一个目录或一个以上的 V1 JSON 文件。');
   }
   const result = inputs[0].isDirectory() ? await readV1Directory(files[0]) : await readV1Files(files);
   if (opts.has('name')) result.project.meta.name = opts.require('name').trim();
-  return { filePath: await save(ctx, out, result.project), ...result.stats, warnings: result.warnings,
+  return { filePath: await save(ctx, out, result.project, opts.has('overwrite')), ...result.stats, warnings: result.warnings,
     validationSummary: assessment(result.project) };
+}
+
+export function summarizeProject(project: Project, includeZones = false, includeTracks = true) {
+  const maps = [...new Set([
+    ...project.worldRegistry.maps.map(map => map.stageType),
+    ...project.spatialCatalog.zones.flatMap(zone => zone.areas.map(area => area.stage)),
+    ...project.spatialCatalog.landmarks.map(landmark => landmark.stage),
+    ...project.tracks.flatMap(track => track.checkpoints.flatMap(node =>
+      extractV2NodeSpatialPoints(node, project.spatialCatalog.zones).map(point => point.stage))),
+  ])];
+  const { entries } = exportTexts(project);
+  const localized = entries.filter(entry => typeof entry.value === 'object');
+  return { mode: project.meta.mode, name: project.meta.name, targetSubdir: targetName(project),
+    trackCount: project.tracks.length, nodeCount: project.tracks.reduce((sum, track) => sum + track.checkpoints.length, 0),
+    zoneCount: project.spatialCatalog.zones.length, maps,
+    i18n: { textCount: entries.length, localizedCount: localized.length,
+      locales: Object.fromEntries(['Ja', 'En', 'Sc', 'Tc', 'Ko'].map(locale =>
+        [locale, localized.filter(entry => Object.hasOwn(entry.value as object, locale)).length])) },
+    ...(includeZones && { zones: project.spatialCatalog.zones }),
+    ...(includeTracks && { tracks: project.tracks.map(track => ({
+      id: track.id, title: track.title, enabled: track.enabled, fileName: track.fileName, nodeCount: track.checkpoints.length,
+    })) }),
+  };
 }
 
 export async function projectCommand(command: string, file: string, opts: Options, ctx: Context) {
   const { raw, project } = await loadProject(file);
   switch (command) {
     case 'project validate': return checked(project, opts.has('strict'));
-    case 'project inspect': {
-      const maps = [...new Set([
-        ...project.worldRegistry.maps.map(map => map.stageType),
-        ...project.spatialCatalog.zones.flatMap(zone => zone.areas.map(area => area.stage)),
-        ...project.spatialCatalog.landmarks.map(landmark => landmark.stage),
-        ...project.tracks.flatMap(track => track.checkpoints.flatMap(node =>
-          extractV2NodeSpatialPoints(node, project.spatialCatalog.zones).map(point => point.stage))),
-      ])];
-      const { entries } = exportTexts(project);
-      const localized = entries.filter(entry => typeof entry.value === 'object');
-      return { mode: project.meta.mode, name: project.meta.name, targetSubdir: targetName(project),
-        trackCount: project.tracks.length, nodeCount: project.tracks.reduce((sum, track) => sum + track.checkpoints.length, 0),
-        zoneCount: project.spatialCatalog.zones.length, maps,
-        i18n: { textCount: entries.length, localizedCount: localized.length,
-          locales: Object.fromEntries(['Ja', 'En', 'Sc', 'Tc', 'Ko'].map(locale =>
-            [locale, localized.filter(entry => Object.hasOwn(entry.value as object, locale)).length])) },
-        ...(opts.has('zones') && { zones: project.spatialCatalog.zones }),
-        ...(opts.has('tracks') && { tracks: project.tracks.map(track => ({
-          id: track.id, title: track.title, enabled: track.enabled, fileName: track.fileName, nodeCount: track.checkpoints.length,
-        })) }),
-      };
-    }
+    case 'project inspect': return summarizeProject(project, opts.has('zones'), opts.has('tracks'));
     case 'project format': {
       const stable = parseProjectJson(normalized(project));
       stable.meta.updatedAt = project.meta.updatedAt;
@@ -127,7 +133,7 @@ export async function projectCommand(command: string, file: string, opts: Option
       if (project.meta.mode !== 'v1') throw new CliError('迁移源必须是 V1 工程。');
       if (await canonical(resolve(out)) === await canonical(resolve(file))) throw new CliError('升级不能覆盖源 V1 工程。');
       const upgraded = upgradeV1ProjectToV2(project);
-      return { filePath: await save(ctx, out, upgraded.project), report: upgraded.report,
+      return { filePath: await save(ctx, out, upgraded.project, opts.has('overwrite')), report: upgraded.report,
         validationSummary: assessment(upgraded.project) };
     }
     case 'project i18n export': {

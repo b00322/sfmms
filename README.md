@@ -2,7 +2,7 @@
 
 # SFM Mission Studio
 
-**面向《Secret Flasher Manaka》的桌面端 3D 可视化任务编辑器、安全脚本编译器与 CLI 工具链**
+**面向《Secret Flasher Manaka》的桌面端 3D 可视化任务编辑器、安全脚本编译器、CLI 与内置 MCP Server**
 
 **简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
@@ -10,7 +10,7 @@
 
 ---
 
-SFM Mission Studio 是一款纯本地运行的 **Windows x64 桌面端可视化任务创作工具**（支持免安装开箱即用、零外部运行库依赖）。它内置 Unity 场景 3D 提取与漫游采点视口、多轨道流程图编排器、V1 JSON 双向编辑器、V2 `.code` 可视化安全编译器，以及面向自动化与 AI Agent 的 `sfmms` 命令行与 3D 无头预览工具。
+SFM Mission Studio 是一款纯本地运行的 **Windows x64 桌面端可视化任务创作工具**（支持免安装开箱即用、零外部运行库依赖）。它内置 Unity 场景 3D 提取与漫游采点视口、多轨道流程图编排器、V1 JSON 双向编辑器、V2 `.code` 可视化安全编译器，以及面向自动化与 AI 客户端的 `sfmms` 命令行、3D 无头预览与原生离线 **MCP Server（内置深度游戏机制知识库）**。
 
 > **多语言支持**：
 > - **编辑器界面三语切换**：桌面端 GUI 原生支持 **简体中文 / English / 日本語** 实时无缝切换（顶部工具栏一键切换并自动持久化保存，首次启动自动匹配系统语言）；
@@ -48,10 +48,12 @@ SFM Mission Studio 是一款纯本地运行的 **Windows x64 桌面端可视化�
 
 ![V1 一键无损升级 V2 报告](docs/showcase/04_v1_to_v2_upgrade_report.png)
 
-### 5. `sfmms` 命令行、3D 无头预览出图与 AI Agent Skill
-- 发行包自带零依赖 `sfmms.exe`，支持 `--json` 结构化输出、词典/地图/Schema 查询、静态体检、多语言文案表导入导出、编译打包与白名单预览同步。
-- 内置 `sfmms preview` 无头 3D 截图命令：支持工程模式（`--all-zones` 四向人眼 + 自动避墙鸟瞰）和自由机位模式（`--map` + `--pos`/`--look-at`/`--shots`），GPU 与 SwiftShader 软渲染自动回退，可与 GUI 并发运行。
-- 随包提供脱敏 AI Agent 技能包 [docs/skills/sfmms/SKILL.md](docs/skills/sfmms/SKILL.md) 及 3 份按需查阅的游戏机制与创作参考文档。
+### 5. 内置离线 MCP Server、深度游戏机制知识库与 `sfmms` CLI
+- **原生零依赖 `stdio` MCP Server（`sfmms.exe mcp`）**：无需安装 Node.js 或 .NET，直接适配 Claude Desktop、Cherry Studio、Cursor、Cline、LM Studio 等通用 AI 客户端（即便客户端没有本地终端或硬盘写权限也能独立完成任务创作）。
+  - **12 个高内聚 MCP Tools**：涵盖双语知识库检索引擎（`sfm_kb_search` / `sfm_kb_read`）、跨词典/Schema 联查（`sfm_dict_query`）、环境与地图扫描（`sfm_doctor` / `sfm_map_query`）、**3D 预览原生回传 `image/png` 内容块**（`sfm_preview`）、**受控工程分片读取与 `patch`/`replace` 原子写入**（`sfm_project_read` / `sfm_project_create` / `sfm_project_write`）、静态体检、内联多语言翻译表（`sfm_project_i18n`）及两步确认编译同步（`sfm_build_and_sync`）。
+  - **10 个 MCP Resources & 4 个预设 Prompts**：内置开箱即用的任务策划、体检排错、多语言本地化与 V1 升级引导模板。
+- **内置 153 KB 深度核验游戏机制知识库（8 篇专题）**：涵盖 NPC 感知/视线/噪音封顶与失败链路、玩家暴露/外套层级/高潮与排尿、10 件成人玩具/3 种手铐与 `CanUseHand` 手部阻断清单、8 张关卡昼夜 NPC 刷新与更衣室/厕所上锁规则、评分/外围系统/实用枚举及 V2 编排手册。内置双语分词 + 跨语种领域同义词 + BM25 加权索引，默认内联返回 Top-1 正文并支持批量读取多个小节（CLI 亦共用 `sfmms kb search / read`）。
+- **`sfmms` 命令行与 3D 无头预览**：发行包自带轻量级 `sfmms.exe`，支持 `--json` 结构化输出、`sfmms preview` 无头 3D 截图（GPU 与 SwiftShader 自动回退、可与 GUI 并发运行），以及独立 Agent Skill [docs/skills/sfmms/SKILL.md](docs/skills/sfmms/SKILL.md)。
 
 ---
 
@@ -61,7 +63,11 @@ SFM Mission Studio 是一款纯本地运行的 **Windows x64 桌面端可视化�
 1. 前往本仓库 **Releases** 页面下载最新的 `SFM-Mission-Studio-v*-win-x64.zip`。
 2. 完整解压到任意目录，双击 **`SFM Mission Studio.exe`** 即可启动（免安装、无需额外配置 Node.js 或 .NET）。
 3. 首次启动后，在左侧栏指定本地游戏目录并点击扫描，即可进入 3D 场景采点与编排任务。
-4. 详细操作请参阅：
+4. **一键接入本地 MCP 客户端（Claude Desktop / Cherry Studio / Cursor 等）**：在解压目录终端运行以下命令，直接复制生成的 `mcpServers` JSON 粘贴到客户端 MCP 配置即可（自动填好当前目录路径与转义）：
+   ```powershell
+   .\sfmms.exe mcp --print-config
+   ```
+5. 详细操作请参阅：
    - V1 完整中文手册：[USER_GUIDE_CN.md](USER_GUIDE_CN.md)
    - V2 完整中文手册：[USER_GUIDE_V2_CN.md](USER_GUIDE_V2_CN.md)
 
@@ -104,7 +110,7 @@ npm run package
 
 ```text
 SFM_MissionStudio/
-├── apps/desktop/            # Electron 主进程、React/TS 工作台、Three.js 3D 视口、React Flow 画布、V1/V2 编译器与 sfmms CLI
+├── apps/desktop/            # Electron 主进程、React/TS 工作台、Three.js 3D 视口、React Flow 画布、V1/V2 编译器、sfmms CLI 与 MCP Server
 ├── tools/
 │   ├── extractor/           # C# .NET 8 场景提取器 Sidecar（解析 data.unity3d / scene.bundle 输出 glTF）
 │   └── cli-launcher/        # 零依赖轻量级 Windows sfmms.exe 启动器源码
@@ -117,7 +123,7 @@ SFM_MissionStudio/
 ├── docs/
 │   ├── ARCHITECTURE.md      # 四层系统架构与模块设计说明
 │   ├── showcase/            # 界面预览截图
-│   └── skills/sfmms/        # 面向 AI Agent 的 CLI Skill 与游戏创作参考文档
+│   └── skills/sfmms/        # 面向 AI Agent 的 CLI Skill 与 8 篇内置深度游戏机制/创作知识库
 ├── USER_GUIDE_CN.md         # V1 完整中文使用手册
 ├── USER_GUIDE_V2_CN.md      # V2 完整中文使用手册
 ├── PrisonBreak.md           # AI Coding Agent 开发协作说明（如需生效，请重命名为 AGENTS.md）

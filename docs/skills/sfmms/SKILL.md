@@ -1,6 +1,6 @@
 ---
 name: sfmms
-description: 使用 SFM Mission Studio 的本地 CLI 查询词典与地图、创作和检查 V1/V2 工程、迁移和翻译文案、编译预览及同步到隔离测试包。
+description: 使用 SFM Mission Studio 的本地 CLI 与 MCP 查询知识库、词典与地图、创作和检查 V1/V2 工程、迁移和翻译文案、编译预览及同步到隔离测试包。
 ---
 
 # SFM Mission Studio 命令行
@@ -27,6 +27,10 @@ description: 使用 SFM Mission Studio 的本地 CLI 查询词典与地图、创
 | 自检 | `doctor` | 无。检查版本、设置、目录、Sidecar 和词典统计 |
 | 词典与契约 | `dict` | `<list\|主题> [--search <关键词>] [--limit <非负整数>]` |
 | 词典与契约 | `schema` | `<project\|v2>` |
+| 知识库 | `kb list` | 列出 8 篇文档 |
+| 知识库 | `kb search` | `<查询> [--doc <文档 ID>] [--limit <数量>] [--top <正文数>]`。默认内联第 1 条正文，正文预算 3500 字符 |
+| 知识库 | `kb read` | `<文档 ID 或一个以上小节 ID> [--outline]`。小节 ID 形如 `npc-perception#s10` |
+| MCP | `mcp` | `[--print-config]`。默认启动 stdio 服务 |
 | 工程 | `project new` | `--mode <v1\|v2> --name <名称> --out <工程> [--template <blank\|vanilla>] [--subdir <任务子目录>] [--overwrite --yes]`。默认模板为 blank |
 | 工程 | `project inspect` | `<工程> [--zones] [--tracks]` |
 | 工程 | `project validate` | `<工程> [--strict]` |
@@ -101,3 +105,16 @@ GUI 采点后，用工程模式批量查看 Zone 周边、掩体和路线。Agen
 | 熟悉游戏玩法、外套、姿态、NPC 警戒、手部限制或玩具机制 | [游戏机制](references/game-mechanics.md) |
 | 策划选题、选择地图、安排节奏或打磨沉浸文案 | [地图与任务设计](references/stages-and-design.md) |
 | 编排 V2 节点组合、多分支剧情或组织工程字段 | [V2 编排手册](references/v2-cookbook.md) |
+
+## MCP 与深度知识库
+
+运行 `sfmms mcp --print-config` 生成客户端的 `mcpServers` 配置。客户端直接启动 `sfmms mcp` 并通过 stdio 通信。可选 `--game-dir <目录>`，也可在支持的工具调用中提供 `gameDir`。用 `sfm_kb_search` 找小节，用 `sfm_kb_read` 的 `sectionIds` 一次读取多个小节。用 `sfm_project_write` 的 `dryRun` 检查工程差异和体检结果。使用 `sfm_build_and_sync` 时先请求 `sync_preview`，确认清单后再传 `sync_apply` 和 `confirm: true`。视觉客户端可以直接读取 `sfm_preview` 返回的 PNG 图像块。
+
+- [NPC 感知与警戒](references/npc-perception.md)
+- [玩家状态与服装暴露](references/player-exposure.md)
+- [动作、道具与手部限制](references/actions-toys.md)
+- [地图、巡逻与世界设施](references/world-patrol.md)
+- [任务、评分与外围系统](references/missions-systems.md)
+- [游戏机制入门](references/game-mechanics.md)
+- [地图与任务设计](references/stages-and-design.md)
+- [V2 工程与编排](references/v2-cookbook.md)

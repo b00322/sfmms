@@ -8,7 +8,15 @@ import { readSettings, settingsPaths } from '../electron/settings';
 
 const app = resolve(__dirname, '..');
 const resources = process.resourcesPath ?? dirname(app);
-export const root = resolve(app, '../..');
+export const root = resolve(app, basename(app) === 'src' ? '../../..' : '../..');
+export function launcherConfig(gameDir?: string) {
+  const packaged = !!process.versions.electron;
+  const command = packaged ? join(dirname(process.execPath), 'sfmms.exe') : process.execPath;
+  const args = [...(packaged ? [] : [resolve(process.argv[1])]), 'mcp'];
+  if (gameDir) args.push('--game-dir', resolve(gameDir));
+  return { mcpServers: { sfmms: { command, args } } };
+}
+
 export const extractorRoot = existsSync(join(resources, 'sidecar')) ? resources : root;
 const shared = [join(root, 'shared'), join(resources, 'shared'), join(app, 'shared')]
   .find(path => existsSync(join(path, 'samples'))) ?? join(root, 'shared');

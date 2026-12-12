@@ -2,7 +2,7 @@
 
 # SFM Mission Studio
 
-**『Secret Flasher Manaka』向け デスクトップ 3D ビジュアルミッションエディタ・安全スクリプトコンパイラ・CLI ツールチェーン**
+**『Secret Flasher Manaka』向け デスクトップ 3D ビジュアルミッションエディタ・安全スクリプトコンパイラ・CLI＆内蔵 MCP サーバー**
 
 [简体中文](README.md) | [English](README.en.md) | **日本語**
 
@@ -10,7 +10,7 @@
 
 ---
 
-SFM Mission Studio は、完全ローカル・オフラインで動作する **Windows x64 デスクトップ向けビジュアルミッション制作ツール**（インストール不要・外部ランタイム不要）です。Unity シーンの 3D 抽出・ウォークスルー座標取得ビューポート、マルチトラックのノードフローエディタ、V1 JSON 双方向エディタ、V2 `.code` 安全コンパイラ、さらにヘッドレス 3D プレビュー出力と AI Agent Skill を備えた `sfmms` CLI を統合しています。
+SFM Mission Studio は、完全ローカル・オフラインで動作する **Windows x64 デスクトップ向けビジュアルミッション制作ツール**（インストール不要・外部ランタイム不要）です。Unity シーンの 3D 抽出・ウォークスルー座標取得ビューポート、マルチトラックのノードフローエディタ、V1 JSON 双方向エディタ、V2 `.code` 安全コンパイラに加え、ヘッドレス 3D プレビュー出力と**検証済みゲーム仕様ナレッジベース内蔵のオフライン MCP サーバー**を `sfmms` に統合しています。
 
 > **多言語対応について**：
 > - **エディタ GUI の 3 言語対応**：デスクトップ GUI は上部ツールバーから **簡体字中国語（简体中文）・English・日本語** を再起動なしで即時切り替えできます（設定は自動保存され、初回起動時はシステム言語を自動判別します）。
@@ -48,10 +48,12 @@ SFM Mission Studio は、完全ローカル・オフラインで動作する **W
 
 ![V1 から V2 への無損失アップグレードレポート](docs/showcase/04_v1_to_v2_upgrade_report.png)
 
-### 5. `sfmms` CLI・ヘッドレス 3D プレビュー撮影・AI Agent Skill
-- リリース版には外部依存ゼロの `sfmms.exe` を同梱。`--json` 構造化出力、辞書／スキーマ／マップ照会、厳格チェック、多言語テキスト表の入出力、ビルドおよびプレビュー確認付き同期に対応します。
-- `sfmms preview` によるヘッドレス 3D スクリーンショット機能を搭載。プロジェクトモード（`--all-zones` による 4 方向目線＋自動壁回避俯瞰）および自由カメラ一括撮影モード（`--map` + `--pos`/`--look-at`/`--shots`）をサポートし、ハードウェア GPU と SwiftShader の自動フォールバックおよび GUI との同時起動が可能です。
-- AI Agent 向けスキル定義 [docs/skills/sfmms/SKILL.md](docs/skills/sfmms/SKILL.md) とゲーム仕様リファレンスを同梱しています。
+### 5. 内蔵オフライン MCP サーバー・検証済みゲーム仕様ナレッジベース・`sfmms` CLI
+- **外部依存ゼロの `stdio` MCP サーバー（`sfmms.exe mcp`）**：Node.js や .NET 不要で Claude Desktop・Cherry Studio・Cursor・Cline・LM Studio などの汎用 AI クライアントにそのまま接続でき、シェル実行権限やローカル書込権限を持たないチャットクライアントからも安全にミッション制作を行えます。
+  - **12 個の高凝集 MCP ツール**：日英中キーワード対応の仕様検索（`sfm_kb_search` / `sfm_kb_read`）、辞書・スキーマ横断検索（`sfm_dict_query`）、環境診断・マップスキャン（`sfm_doctor` / `sfm_map_query`）、**ネイティブ `image/png` ブロックによる 3D プレビュー画像返却**（`sfm_preview`）、**安全なプロジェクト部分読込と `patch`/`replace` 原子書込**（`sfm_project_read` / `sfm_project_create` / `sfm_project_write`）、静的検証、インライン多言語翻訳反映（`sfm_project_i18n`）、確認付きビルド・隔離同期（`sfm_build_and_sync`）を実装。
+  - **10 個の MCP Resources＆4 個の組み込み Prompts**：新規ミッション設計・検証修正・多言語化・V1→V2 移行の定型ワークフローを標準搭載。
+- **検証済みゲーム仕様ナレッジベース（全 8 編・153 KB）**：NPC 視界／警戒／騒音上限とゲームオーバー遷移、露出／コート階層／絶頂・排尿、全 10 種の大人のおもちゃ・3 種の手錠と `CanUseHand` 制限一覧、全 8 マップの昼夜 NPC 湧き・試着室／トイレ施錠仕様、スコア／列挙値、V2 実践レシピを網羅。二言語トークン化＋同義語展開＋BM25 ランキングにより Top-1 本文の即時返却と複数セクション一括取得に対応（CLI の `sfmms kb search / read` でも共用）。
+- **`sfmms` CLI・ヘッドレス 3D 撮影**：軽量 `sfmms.exe`（`--json` 出力、`sfmms preview` による GPU / SwiftShader 自動切替撮影・GUI 同時起動対応）と AI Agent Skill（[docs/skills/sfmms/SKILL.md](docs/skills/sfmms/SKILL.md)）を同梱。
 
 ---
 
@@ -61,7 +63,11 @@ SFM Mission Studio は、完全ローカル・オフラインで動作する **W
 1. **GitHub Releases** から最新の `SFM-Mission-Studio-v*-win-x64.zip` をダウンロードします。
 2. 任意のフォルダに展開し、**`SFM Mission Studio.exe`** をダブルクリックして起動します（Node.js や .NET の導入は不要です）。
 3. 初回起動後、左サイドバーからローカルのゲームフォルダを指定してスキャンすれば、すぐに 3D 空間で制作を開始できます。
-4. 詳細マニュアル（簡体字中国語）：[USER_GUIDE_CN.md](USER_GUIDE_CN.md)（V1） · [USER_GUIDE_V2_CN.md](USER_GUIDE_V2_CN.md)（V2）
+4. **ローカル MCP クライアントへの接続（Claude Desktop / Cherry Studio / Cursor 等）**：展開フォルダで下記コマンドを実行し、出力された `mcpServers` JSON をクライアント設定に貼り付けるだけで接続できます。
+   ```powershell
+   .\sfmms.exe mcp --print-config
+   ```
+5. 詳細マニュアル（簡体字中国語）：[USER_GUIDE_CN.md](USER_GUIDE_CN.md)（V1） · [USER_GUIDE_V2_CN.md](USER_GUIDE_V2_CN.md)（V2）
 
 ### 開発者向け（ソースからのビルド）
 
@@ -102,7 +108,7 @@ npm run package
 
 ```text
 SFM_MissionStudio/
-├── apps/desktop/            # Electron メイン/レンダラ、React/TS UI、Three.js ビューポート、React Flow、V1/V2 コンパイラ、sfmms CLI
+├── apps/desktop/            # Electron メイン/レンダラ、React/TS UI、Three.js ビューポート、React Flow、V1/V2 コンパイラ、sfmms CLI＆MCP サーバー
 ├── tools/
 │   ├── extractor/           # C# .NET 8 Unity シーン抽出 Sidecar（data.unity3d / scene.bundle -> glTF）
 │   └── cli-launcher/        # 軽量・依存ゼロの Windows sfmms.exe ランチャー
@@ -115,7 +121,7 @@ SFM_MissionStudio/
 ├── docs/
 │   ├── ARCHITECTURE.md      # 4 層システムアーキテクチャ設計概要
 │   ├── showcase/            # 画面プレビュー画像
-│   └── skills/sfmms/        # AI Agent 向け CLI Skill とリファレンス
+│   └── skills/sfmms/        # AI Agent 向け CLI Skill と検証済みゲーム仕様・制作ナレッジベース（全 8 編）
 ├── USER_GUIDE_CN.md         # V1 ユーザーマニュアル（簡体字中国語）
 ├── USER_GUIDE_V2_CN.md      # V2 ユーザーマニュアル（簡体字中国語）
 ├── PrisonBreak.md           # AI Coding Agent 向け開発ガイド（有効化する場合は AGENTS.md にリネームしてください）

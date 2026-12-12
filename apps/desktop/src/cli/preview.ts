@@ -52,7 +52,7 @@ export function parseFreeShot(input: unknown, defaults: Pick<PreviewShot, 'fov' 
   };
 }
 
-export async function planPreview(file: string | undefined, opts: Options) {
+export async function planPreview(file: string | undefined, opts: Options, inlineShots?: unknown[]) {
   const backend = opts.get('backend') ?? 'auto';
   if (backend !== 'auto' && backend !== 'gpu' && backend !== 'swiftshader') throw new Error('--backend 必须为 auto、gpu 或 swiftshader。');
   const size = parseSize(opts.get('size') ?? '1280x720');
@@ -101,8 +101,8 @@ export async function planPreview(file: string | undefined, opts: Options) {
     }
     const defaults = { fov, overlays, eyeHeight: opts.has('eye-height') };
     let shots: PreviewShot[];
-    if (opts.has('shots')) {
-      const data = JSON.parse((await readFile(opts.require('shots'), 'utf8')).replace(/^\uFEFF/, ''));
+    if (opts.has('shots') || inlineShots) {
+      const data = inlineShots ?? JSON.parse((await readFile(opts.require('shots'), 'utf8')).replace(/^\uFEFF/, ''));
       const entries: unknown = Array.isArray(data) ? data : data?.shots;
       if (!Array.isArray(entries) || !entries.length) throw new Error('--shots 需要非空机位数组。');
       shots = entries.map((entry, index) => parseFreeShot(entry, defaults, 'shot_' + String(index + 1).padStart(2, '0')));
@@ -180,9 +180,9 @@ async function render(job: PreviewJob, work: string, backend: RenderBackend) {
   return { dir, result };
 }
 
-export async function preview(file: string | undefined, opts: Options, ctx: Context, gameDirectory: () => Promise<string>) {
+export async function preview(file: string | undefined, opts: Options, ctx: Context, gameDirectory: () => Promise<string>, inlineShots?: unknown[]) {
   const outDir = await ctx.writable(opts.require('out'));
-  const plan = await planPreview(file, opts);
+  const plan = await planPreview(file, opts, inlineShots);
   const checkDestination = async (shot: PreviewShot) => {
     const dest = await ctx.writable(join(outDir, shot.name + '.png'));
     const existing = await info(dest);
@@ -204,7 +204,7 @@ export async function preview(file: string | undefined, opts: Options, ctx: Cont
     const poiFile = join(directory, 'pois.json');
     const map = { meta, scene, colliders, boundaries: (await info(boundary))?.isFile() ? boundary : undefined,
       poiFile: (await info(poiFile))?.isFile() ? poiFile : undefined };
-    if (!file && !opts.has('shots') && !opts.has('shot-name')) {
+    if (!file && !opts.has('shots') && !inlineShots && !opts.has('shot-name')) {
       shots[0].name = generatedShotName(meta.mapId, 'preview');
       await checkDestination(shots[0]);
     }
